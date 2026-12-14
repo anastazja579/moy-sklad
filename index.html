@@ -94,7 +94,7 @@
 </style><style id="delivery-manual-plan-style">.delivery-manual-plan summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.5}.delivery-manual-plan summary:focus-visible{outline:2px solid #176f9b;outline-offset:3px;border-radius:5px}.delivery-manual-plan[open] summary{margin-bottom:8px}.delivery-manual-plan summary .mini{font-weight:400}</style><style>.backup-stats{background:#f2f6fb;border:1px solid #cdddeb;border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;margin:8px 0}
 .backup-rule{border-left:4px solid #c48d32;background:#fffaf0;padding:10px 12px;border-radius:7px;font-size:13px}
 #secureBackupPanel details>summary{cursor:pointer;padding:8px 0}#secureBackupPanel input[type=file]{max-width:100%;margin:6px 0 12px}#backupApply:disabled{opacity:.45;cursor:not-allowed}
-</style><style id="drive-backup-style">.drive-backup-box{margin:16px 0;border:1px solid #c6deec;border-radius:13px;padding:13px;background:#f1f8fc}.drive-backup-box h3{margin:0 0 9px}.drive-backup-status{margin-top:12px;padding:10px 12px;border-radius:9px;background:#e7eef4;color:#28475a;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.drive-backup-status.drive-ok{background:#dff2e8;color:#11613b}.drive-backup-status.drive-warn{background:#fff1cf;color:#794f13}.drive-backup-status.drive-error{background:#ffe3e3;color:#9e2633}.drive-backup-box button{font-size:13px}.drive-backup-box .mini{line-height:1.55}</style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><header><div class="flex spread"><div><h1>📦 Склад</h1><small>Учёт заказов по производственным датам · v14.12.02</small></div><div class="delivery-nav"><button onclick="showOrdersHome()">🏠 Заказы</button><button onclick="showDeliveries()">🚚 Доставки</button><button class="primary" onclick="newOrder()">＋ Заказ</button></div></div></header><main class="wrap"><div id="listview"><div class="card"><div class="flex spread"><b id="summary">Заказы</b><button onclick="showSettings()">⚙ Справочник</button></div><label>Поиск по номеру, дате, профилю, стороне и цвету</label><input id="search" placeholder="Например: 30.11, E 30.11, R72" inputmode="search" autocomplete="off" oninput="scheduleOrderSearch()"><div class="mini">Дата производства, ожидаемой доставки; в «Выданных» также дата фактической выдачи. Пример: 30.11 или 30.11.2026.</div><div class="topspace bar" id="clients"></div><div class="topspace bar" id="statuses"></div><div class="mini topspace">Профиль: пусто → ✓ на складе → 🔵 в палете. Все профили синие — заказ готов к выдаче.</div><div id="deliveryMini" class="mini topspace"></div></div><div id="legacyNotice" class="hidden warningband"></div><div id="emptyDataNotice" class="warningband hidden"><b>На этом устройстве ещё нет рабочей базы.</b><p>Скачай полную копию с основного телефона и восстанови её через ⚙ Справочник → Защита данных. Старые 237 записей автоматически не загружаются.</p><button type="button" onclick="showSettings()">Открыть резервные копии</button></div><details class="card" id="productionImportPanel"><summary>📥 Импорт производственных заказов (из 17 листов)</summary>
+</style><style id="drive-backup-style">.drive-backup-box{margin:16px 0;border:1px solid #c6deec;border-radius:13px;padding:13px;background:#f1f8fc}.drive-backup-box h3{margin:0 0 9px}.drive-backup-status{margin-top:12px;padding:10px 12px;border-radius:9px;background:#e7eef4;color:#28475a;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.drive-backup-status.drive-ok{background:#dff2e8;color:#11613b}.drive-backup-status.drive-warn{background:#fff1cf;color:#794f13}.drive-backup-status.drive-error{background:#ffe3e3;color:#9e2633}.drive-backup-box button{font-size:13px}.drive-backup-box .mini{line-height:1.55}</style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><header><div class="flex spread"><div><h1>📦 Склад</h1><small>Учёт заказов по производственным датам · v14.12.03</small></div><div class="delivery-nav"><button onclick="showOrdersHome()">🏠 Заказы</button><button onclick="showDeliveries()">🚚 Доставки</button><button class="primary" onclick="newOrder()">＋ Заказ</button></div></div></header><main class="wrap"><div id="listview"><div class="card"><div class="flex spread"><b id="summary">Заказы</b><button onclick="showSettings()">⚙ Справочник</button></div><label>Поиск по номеру, дате, профилю, стороне и цвету</label><input id="search" placeholder="Например: 30.11, E 30.11, R72" inputmode="search" autocomplete="off" oninput="scheduleOrderSearch()"><div class="mini">Дата производства, ожидаемой доставки; в «Выданных» также дата фактической выдачи. Пример: 30.11 или 30.11.2026.</div><div class="topspace bar" id="clients"></div><div class="topspace bar" id="statuses"></div><div class="mini topspace">Профиль: пусто → ✓ на складе → 🔵 в палете. Все профили синие — заказ готов к выдаче.</div><div id="deliveryMini" class="mini topspace"></div></div><div id="legacyNotice" class="hidden warningband"></div><div id="emptyDataNotice" class="warningband hidden"><b>На этом устройстве ещё нет рабочей базы.</b><p>Скачай полную копию с основного телефона и восстанови её через ⚙ Справочник → Защита данных. Старые 237 записей автоматически не загружаются.</p><button type="button" onclick="showSettings()">Открыть резервные копии</button></div><details class="card" id="productionImportPanel"><summary>📥 Импорт производственных заказов (из 17 листов)</summary>
 <p class="mini">Это <b>не доставка</b>. Дата из листа означает производственную дату. Сначала проверяем файл, затем добавляем только новые номера; уже существующие заказы, палеты, выдачи, Zwroty и доставки не меняются.</p>
 <label for="productionImportFile">JSON подготовленных заказов</label>
 <input id="productionImportFile" type="file" accept=".json,application/json" onchange="inspectProductionOrders(event)">
@@ -147,7 +147,7 @@
 </main><div id="toast"></div><script>
 const KEY='sklad_orders_v2',PKEY='sklad_profiles_v2',OLDKEY='sklad_orders_v1',OLDPKEY='sklad_profiles_v1';
 const clients=['A','B','C','D','E','H2'];
-const baseProfiles={"Ramy":["R72","R64","R86/80","R82","R72/40","R60/40","R48/60","R68/70","R68/80","R103","R"],"Skrzydła":["Z59","S54","SP59","A60","Z60","Z86","Z106","Z98","ZSP","Z54","Z58","T106","T126","T118","S"],"Słupki":["SŁ96","SŁ86/70","SŁ86/80","SŁ78","ST86","ST86/70","ST86/80","ST78","ST68/80","ST124","SŁ86"],"Słupek ruchomy":["SR74","SR56","SR64"],"Szpros":["Sz","Szpros","Szpros 27×8"],"Listwa":["L281","L510","L508","L600","L100","L592","L532","L582","L580","L610","L660","L506","L324","L2000"],"Pozostałe":["500","520","530","550","Pop68"]};
+const baseProfiles={"Ramy":["R72","R64","R86/80","R82","R72/40","R60/40","R48/60","R68/70","R68/80","R103","R"],"Skrzydła":["Z59","S54","SP59","A60","Z60","Z86","Z106","Z98","ZSP","Z54","Z58","T106","T126","T118","S"],"Słupki":["SŁ96","SŁ86/70","SŁ86/80","SŁ78","ST86","ST86/70","ST86/80","ST78","ST68/80","ST124","SŁ86"],"Słupek ruchomy":["SR74","SR56","SR64"],"Szczeblina":["Sz"],"Szpros":["Szpros","Szpros 27×8"],"Listwa":["L281","L510","L508","L600","L100","L592","L532","L582","L580","L610","L660","L506","L324","L2000"],"Pozostałe":["500","520","530","550","Pop68"]};
 const templates={HST:['R','S','520','530','500','550'],SLIDE:['R','S','Sz','520']};
 function read(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}}
 function normalizeOrder(o){
@@ -187,6 +187,8 @@ if(!Array.isArray(orders)){orders=[]; /* Новое устройство: баз
 else{orders=orders.map(normalizeOrder)}
 let profiles=read(PKEY,null);
 if(!profiles||typeof profiles!=='object'||Array.isArray(profiles)){profiles=structuredClone(baseProfiles);try{localStorage.setItem(PKEY,JSON.stringify(profiles))}catch{}}
+// Sz is Szczeblina, not Szpros. Move only this exact code, retain all other entries.
+if(Array.isArray(profiles.Szpros)&&profiles.Szpros.includes('Sz')){profiles.Szpros=profiles.Szpros.filter(c=>c!=='Sz');if(!Array.isArray(profiles.Szczeblina))profiles.Szczeblina=[];if(!profiles.Szczeblina.includes('Sz'))profiles.Szczeblina.push('Sz');try{localStorage.setItem(PKEY,JSON.stringify(profiles))}catch{}}
 const RULEKEY='sklad_side_rules_v1';
 let sideRules=read(RULEKEY,{});if(!sideRules||typeof sideRules!=='object'||Array.isArray(sideRules))sideRules={};
 const UK_SEED={'UK · Ramy':['R52C','R62C','R72C','R52S','R62S','R72S','R62R','Rama 58-80'],'UK · Skrzydła':['T75C','RU Z70C','Z105,5C','T105,5C','T75S','RU Z70S','Z105,5S','T105,5S','Skrzydło 67R','Skrzydło 82 Flush','Skrzydło 80'],'UK · Słupki':['T69C','Z69C','T82C','Z82C','T69S','Z69S','T82S','Z82S','T120S','T82R','Z82R','T107C','T107S'],'UK · Listwa':['L580','L860','L600','L605','L132','L572']};
@@ -1289,16 +1291,22 @@ importData=async function(e){const f=e.target.files[0];if(!f)return;
   persist();goHome();toast('Копия загружена');
  }catch(err){alert('Не удалось загрузить: '+err.message)}finally{e.target.value=''}
 };
-const INDEX_PROFILE_SEED={"R-15365001701":"500","R-15372151908":"Z59","R-15376151012":"R82","R-15371051908": "R72", "R-15371751012": "R72", "R-15372251012": "Z59", "R-15372351907": "Z86", "R-15375651012": "Z59", "R-15376851012": "R72", "R-15385081701": "L508", "R-15385081715": "L508", "R-15385081908": "L508", "R-15501651908": "Z98", "R-15505351701": "SR64", "R-15602811701": "L281", "R-15602811908": "L281", "R-15603211701": "L321", "R-15603211908": "L321", "R-15605101701": "L510", "R-15613111701": "L311"};
+const INDEX_PROFILE_SEED={"R-15065701701":"R","R-15365001701":"500","R-15372151908":"Z59","R-15376151012":"R82","R-15371051908": "R72", "R-15371751012": "R72", "R-15372251012": "Z59", "R-15372351907": "Z86", "R-15375651012": "Z59", "R-15376851012": "R72", "R-15385081701": "L508", "R-15385081715": "L508", "R-15385081908": "L508", "R-15501651908": "Z98", "R-15505351701": "SR64", "R-15602811701": "L281", "R-15602811908": "L281", "R-15603211701": "L321", "R-15603211908": "L321", "R-15605101701": "L510", "R-15613111701": "L311"};
 const INDEX_COLOR_SEED={"R-15365201701-747": "Siena PN", "R-15365201908-246": "Irish oak", "R-15371051908-224": "Oregon", "R-15371051908-241": "Soft cherry", "R-15371051908-242": "Macore", "R-15371751012-257": "Sheffield Oak Light", "R-15371751012-31_41": "Biały Struktura Drewna/Soft cherry", "R-15371751012-502": "Antracyt", "R-15371751012-503": "Złoty Dąb", "R-15371751012-504": "Mahoń", "R-15371751012-505": "Orzech", "R-15371751012-550": "Antracyt gładki struktura piasku", "R-15371751012-740": "Noce sorrento balsamic", "R-15371751012-741": "Soft cherry", "R-15371751012-747": "Siena PN", "R-15372251012-741": "Soft cherry", "R-15372251012-747": "Siena PN", "R-15372351907-255": "Black Ulti Matt", "R-15375651012-258": "Woodec Turner Oak Malt", "R-15375651012-532": "Winchester", "R-15375651012-741": "Soft cherry", "R-15375651012-748": "Birke Rose", "R-15375651012-758": "Woodec Turner Oak Malt", "R-15376851012-505": "Orzech", "R-15376851012-507": "Brąz Czekoladowy", "R-15385081701-2149": "Biały Struktura Drewna", "R-15385081701-2155": "Black Ulti Matt", "R-15385081701-2157": "Sheffield Oak Light", "R-15385081701-2158": "Woodec Turner Oak Malt", "R-15385081715-2149": "Biały Struktura Drewna", "R-15385081908-2139": "Soft cherry", "R-15501651908-246": "Irish oak", "R-15505351701-715": "Cherry Amaretto", "R-15505351701-724": "Oregon", "R-15505351701-741": "Soft cherry", "R-15505351701-755": "Black Ulti Matt", "R-15505351701-758": "Woodec Turner Oak Malt", "R-15602811701-2158": "Woodec Turner Oak Malt", "R-15602811908-2137": "Bergkiefer", "R-15602811908-2138": "Macore", "R-15602811908-2139": "Soft cherry", "R-15603211701-2158": "Woodec Turner Oak Malt", "R-15603211908-2134": "Ciemny dąb", "R-15603211908-2147": "Oregon", "R-15605101701-2137": "Bergkiefer", "R-15605101701-2152": "Zieleń mchu", "R-15605101701-2155": "Black Ulti Matt", "R-15605101701-2158": "Woodec Turner Oak Malt", "R-15613111701-2131": "Antracyt gładki struktura piasku"};
 
 // 08.12.03: only explicitly confirmed mappings; independent of orders and receipts.
 const INDEX_LEARN_KEY='sklad-index-learned-v1';
-const indexEmpty=()=>({profiles:{},colors:{},uk:{profiles:{},colors:{}}});
+const INDEX_SYSTEM_SEED={'R-15065701701':'SLIDE'};
+const indexEmpty=()=>({profiles:{},colors:{},systems:{},uk:{profiles:{},colors:{}}});
+function indexLetterCode(v){return /^(R|S|Sz)$/i.test(String(v||'').trim());}
+function indexSystem(v){const k=String(v||'').trim().toUpperCase();return ['HST','SLIDE'].includes(k)?k:'';}
+function indexKnownSystem(base){return INDEX_SYSTEM_SEED[base]||indexLearned.systems?.[base]||'';}
+function indexRowSystem(x){return indexSystem(x.coatType)||indexSystem(x.sourceType)||indexSystem(x.type);}
+function indexFamily(base,code,kind){if(indexLetterCode(code)&&indexSystem(kind))return '';return /^R-1550/.test(base)?'Sm':/^R-1537/.test(base)?'IL/MD':'';}
 const indexBasePattern=/^R-\d{7,18}$/;
 const indexFullPattern=/^R-\d{7,18}-\d{1,8}(?:_\d{1,8})?$/;
 function indexBaseOf(index){return index.slice(0,index.lastIndexOf('-'));}
-function indexValidProfile(v,catalog='STD'){return typeof v==='string'&&v.trim()===v&&v.length>0&&v.length<=80&&(/\d/.test(v)||(catalog==='UK'&&/\p{L}/u.test(v)))&&!/^R-\d/i.test(v)&&!/[<>\r\n]/.test(v);}
+function indexValidProfile(v,catalog='STD'){return typeof v==='string'&&v.trim()===v&&v.length>0&&v.length<=80&&(/\d/.test(v)||indexLetterCode(v)||(catalog==='UK'&&/\p{L}/u.test(v)))&&!/^R-\d/i.test(v)&&!/[<>\r\n]/.test(v);}
 function indexValidColor(index,v){if(typeof v!=='string'||v.trim()!==v||v.length>160||/[<>\r\n…]|\.{2,}/.test(v))return false;const a=v.split('/').map(x=>x.trim());return a.length===(index.includes('_')?2:1)&&a.every(x=>x.length>=2&&/\p{L}/u.test(x)&&!/^(?:unknown|nieznany|brak|неизвестно|цвет|kolor)$/i.test(x));}
 function indexText(v){return String(v||'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('pl').replace(/ł/g,'l').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
 function indexValidateLearned(raw){
@@ -1311,6 +1319,14 @@ function indexValidateLearned(raw){
    const seed=(field==='profiles'?INDEX_PROFILE_SEED:INDEX_COLOR_SEED)[k];
    if(seed&&indexText(seed)!==indexText(v))throw Error('Конфликт со встроенным справочником: '+k);
    if(!seed)clean[field][k]=v;
+  }
+ }
+ if(raw.systems!==undefined){
+  if(!raw.systems||typeof raw.systems!=='object'||Array.isArray(raw.systems))throw Error('Неверный формат систем индексов.');
+  for(const [k,v] of Object.entries(raw.systems)){
+   if(!indexBasePattern.test(k)||!indexSystem(v)||!indexLetterCode(INDEX_PROFILE_SEED[k]||clean.profiles[k]))throw Error('Некорректная система индекса: '+k);
+   if(INDEX_SYSTEM_SEED[k]&&INDEX_SYSTEM_SEED[k]!==v)throw Error('Конфликт системы индекса: '+k);
+   if(!INDEX_SYSTEM_SEED[k])clean.systems[k]=indexSystem(v);
   }
  }
  if(raw.uk!==undefined){
@@ -1351,7 +1367,7 @@ function indexAllColors(){return {...INDEX_COLOR_SEED,...indexLearned.colors};}
 function indexEligible(x,type){
  const index=String(x.index||'').trim().toUpperCase();
  const kinds=[x.coatType,x.sourceType,x.type].map(v=>String(v||'').trim().toLowerCase());
- return type!=='zwroty'&&indexFullPattern.test(index)&&(kinds.includes('uk')||/^R-(153[678]|1550|156[01])/.test(index)||kinds.some(k=>['il','md','sm','hst','slide'].includes(k)));
+ return type!=='zwroty'&&indexFullPattern.test(index)&&(kinds.includes('uk')||!!INDEX_SYSTEM_SEED[indexBaseOf(index)]||/^R-(153[678]|1550|156[01])/.test(index)||kinds.some(k=>['il','md','sm','hst','slide'].includes(k)));
 }
 function indexColorCompatible(raw,known,catalog='STD'){
  if(!raw||!known)return true;
@@ -1362,21 +1378,28 @@ function indexProposal(x,type){
  if(!indexEligible(x,type)||x.excluded)return null;
  const catalog=indexCatalog(x),index=String(x.index).trim().toUpperCase(),base=indexBaseOf(index),known=indexProfileLookup(base,catalog),exact=indexExactColorLookup(index,catalog),suffix=catalog!=='UK'&&/^R-(153[678]|1550|156[01])/.test(base)?indexSuffixColor(index,known||x.code||x.sourceCode):'',raw=indexSourceColor(x,catalog);
  const profile=known||String(x.code||x.sourceCode||'').trim(),color=indexColorFor(index,exact||(suffix&&indexColorCompatible(raw,suffix,catalog)?suffix:raw)||String(x.color||'').trim(),catalog);
+ const system=catalog==='STD'&&indexLetterCode(profile)?(indexKnownSystem(base)||indexRowSystem(x)): '';
+ const explicitKind=String(x.coatType||x.sourceType||x.type||'').trim();
+ const systemConflict=!!(system&&explicitKind&&indexSystem(explicitKind)!==system);
  const confirmed=x.indexLearnConfirmed===indexConfirmSignature(x,index,known,exact,catalog)&&deliveryProfileKey(known)===deliveryProfileKey(x.code)&&!!exact&&indexColorCompare(exact,catalog)===indexColorCompare(x.color,catalog);
- const conflict=!confirmed&&(!!(known&&x.code&&deliveryProfileKey(known)!==deliveryProfileKey(x.code))||!!(catalog!=='UK'&&known&&x.sourceCode&&deliveryProfileKey(known)!==deliveryProfileKey(x.sourceCode))||!!(exact&&!indexColorCompatible(raw,exact,catalog))||!!(suffix&&!exact&&!indexColorCompatible(raw,suffix,catalog)));
+ const conflict=systemConflict||!confirmed&&(!!(known&&x.code&&deliveryProfileKey(known)!==deliveryProfileKey(x.code))||!!(catalog!=='UK'&&known&&x.sourceCode&&deliveryProfileKey(known)!==deliveryProfileKey(x.sourceCode))||!!(exact&&!indexColorCompatible(raw,exact,catalog))||!!(suffix&&!exact&&!indexColorCompatible(raw,suffix,catalog)));
  const needsApply=!!(known&&(!x.code||deliveryProfileKey(x.code)!==deliveryProfileKey(known)))||!!((exact||suffix)&&(indexColorCompare(x.color,catalog)!==indexColorCompare(exact||suffix,catalog)||String(x.color||'').trim()!==indexColorFields(x.color,catalog==='UK'?'UK':'').color));
- return {catalog,index,base,known,exact,suffix,profile,color,conflict,needsApply,newProfile:!known,newColor:!exact&&(!suffix||!indexColorCompatible(raw,suffix,catalog)),pending:!known||(!exact&&!suffix)||(!exact&&!!suffix&&!indexColorCompatible(raw,suffix,catalog))};
+ return {catalog,index,base,known,exact,suffix,profile,color,system,conflict,needsApply,newProfile:!known,newColor:!exact&&(!suffix||!indexColorCompatible(raw,suffix,catalog)),pending:!known||(catalog==='STD'&&indexLetterCode(profile)&&!indexKnownSystem(base))||(!exact&&!suffix)||(!exact&&!!suffix&&!indexColorCompatible(raw,suffix,catalog))};
 }
-function indexAddConfirmed(proposal,profile,color){
+function indexAddConfirmed(proposal,profile,color,chosenSystem=''){
  if(indexReadError)throw Error('Справочник повреждён; сначала восстанови полную копию. '+indexReadError);
  const {index,base}=proposal,catalog=proposal.catalog==='UK'?'UK':'STD';if(!indexFullPattern.test(index)||indexBaseOf(index)!==base)throw Error('Некорректный полный индекс.');profile=String(profile).trim();color=indexColorFor(index,color,catalog);
  if(!indexValidProfile(profile,catalog))throw Error('Укажи точный код профиля (например R72, L281).');
+ const system=catalog==='STD'&&indexLetterCode(profile)?(indexSystem(chosenSystem)||proposal.system||indexKnownSystem(base)):'';
+ if(catalog==='STD'&&indexLetterCode(profile)&&!system)throw Error('Укажи систему профиля: HST или SLIDE.');
+ if(system&&indexKnownSystem(base)&&indexKnownSystem(base)!==system)throw Error('Конфликт системы: основа уже относится к '+indexKnownSystem(base)+'.');
  if(!indexValidColor(index,color))throw Error(index.includes('_')?'Введи два полных цвета через / в порядке Wew/Zew.':'Укажи полное название цвета, без обрезанной концовки.');
  const kp=indexProfileLookup(base,catalog),kc=indexExactColorLookup(index,catalog);
  if(kp&&deliveryProfileKey(kp)!==deliveryProfileKey(profile))throw Error('Конфликт: основа '+base+' уже соответствует '+kp+'. Справочник не изменён.');
  if(kc&&(!indexColorCompatible(color,kc,catalog)||!indexColorCompatible(kc,color,catalog)))throw Error('Конфликт: индекс '+index+' уже имеет цвет '+kc+'. Справочник не изменён.');
  const next=JSON.parse(JSON.stringify(indexLearned)),target=catalog==='UK'?next.uk:next;
  if(!kp)target.profiles[base]=profile;
+ if(system&&!INDEX_SYSTEM_SEED[base])next.systems[base]=system;
  if(!kc)target.colors[index]=color;
  const validated=indexValidateLearned(next),json=JSON.stringify(validated);
  localStorage.setItem(INDEX_LEARN_KEY,json);if(localStorage.getItem(INDEX_LEARN_KEY)!==json)throw Error('Справочник не удалось сохранить.');
@@ -1416,11 +1439,12 @@ function indexImportRow(x,type){
  const suffixConflict=!!(!exact&&inferred&&!indexColorCompatible(indexSourceColor(x,'STD'),inferred));
  const exactConflict=!!(exact&&!indexColorCompatible(indexSourceColor(x,'STD'),exact));
  const color=exact||(suffixConflict?'':inferred);
- const family=/^R-1550/.test(base)?'Sm':/^R-1537/.test(base)?'IL/MD':'';
+ const knownSystem=indexLetterCode(known||rawCode)?indexKnownSystem(base):'';
+ const family=indexFamily(base,known||rawCode,knownSystem||rawKind);
  const kindConflict=!!(family&&rawKind&&profileFamily(rawKind)!==family);
- const conflict=!!(known&&rawCode&&deliveryProfileKey(known)!==deliveryProfileKey(rawCode))||kindConflict||suffixConflict||exactConflict;
+ const conflict=!!(known&&rawCode&&deliveryProfileKey(known)!==deliveryProfileKey(rawCode))||kindConflict||!!(knownSystem&&rawKind&&indexSystem(rawKind)!==knownSystem)||suffixConflict||exactConflict;
  // A known 1550 family is Smart. 1537 cannot distinguish IL from MD.
- const kind=rawKind||(family==='Sm'?'Sm':'');
+ const kind=rawKind||knownSystem||(family==='Sm'?'Sm':'');
  const side=resolvedSide;
  const special=known||rawCode;
  const suffix=index.slice(index.lastIndexOf('-')+1);
@@ -1433,7 +1457,7 @@ function indexAutoImport(x,type){
  const rawCode=String(x.sourceCode||x.code||'').trim(),code=String(x.code||'').trim();
  const catalog=p.catalog==='UK'?'UK':String(result.coatType||result.sourceType||'');
  const key=deliveryProfileKey(rawCode);
- const recognized=[...new Set([...(p.known?[p.known]:[]),...catalogCodes(catalog)])].filter(v=>deliveryProfileKey(v)===key);
+ const recognized=[...new Set([...(p.known?[p.known]:[]),...(p.system&&indexLetterCode(rawCode)?[rawCode]:[]),...catalogCodes(catalog)])].filter(v=>deliveryProfileKey(v)===key);
  if(!key||!recognized.length||!code||deliveryProfileKey(code)!==key||deliveryProfileKey(p.profile)!==key)return result;
  const raw=indexSourceColor(x,p.catalog);if(!indexValidColor(p.index,raw))return result;
  const knownColors=[...[...colors,...initialColors].filter(c=>(c.catalog==='UK')===(p.catalog==='UK')).map(c=>c.name),...Object.values(p.catalog==='UK'?indexLearned.uk.colors:indexAllColors()).flatMap(c=>indexColorFields(c,p.catalog==='UK'?'UK':'').color.split('/'))];
@@ -2356,7 +2380,7 @@ function skladLearnIndex(id,i){
  }));
  const previous=document.getElementById('indexLearningDialog');previous?.remove();
  const modal=document.createElement('dialog');modal.id='indexLearningDialog';modal.style.cssText='max-width:min(92vw,460px);width:100%;border:1px solid #aac3d5;border-radius:12px;padding:16px;box-sizing:border-box;color:#17232e;background:white';
- modal.innerHTML=`<form method="dialog"><h3>${p.conflict?'Сверить индекс':p.newProfile?'Запомнить основу профиля':p.newColor?'Запомнить цвет':'Применить индекс'}</h3><div class="mini" style="overflow-wrap:anywhere">${esc(p.index)} · № ${esc(row.number)}</div><p class="mini">${p.catalog==='UK'?'UK — отдельный справочник.':'Обычный профиль.'} На листе: ${esc(row.sourceCode||row.code||'—')} · ${esc(row.sourceColor||row.color||'—')}. Подтверди точный код и полное название цвета. Известные соответствия не перезаписываются.</p><label>Код профиля ${p.known?'· уже известен':'· новая основа'}</label><input id="learnIndexProfile" value="${esc(p.profile)}" list="learnIndexProfileCodes" ${p.known?'readonly':''} required><datalist id="learnIndexProfileCodes">${orderCatalogCodes(p.catalog==='UK'?'UK':String(row.coatType||row.sourceType||'')).map(c=>`<option value="${esc(c)}">`).join('')}</datalist><label>${p.index.includes('_')?'Цвета Wew/Zew через /':'Полное название цвета'}</label><input id="learnIndexColor" value="${esc(p.color)}" required><div class="mini topspace">${p.suffix&&!p.exact?'Ранее по этому окончанию: '+esc(p.suffix)+'. ':''}${p.conflict?'⚠ Есть расхождение — обязательно сверь с оригиналом. ':''}Применится к выбранной строке и совместимым строкам с тем же индексом в этой ожидаемой доставке. Заказы, выдачи и старые принятые доставки автоматически не меняются.</div><div class="flex topspace"><button type="submit" class="primary">✓ Подтвердить и запомнить</button><button type="button" id="learnIndexCancel">Отмена</button></div><div class="mini topspace" id="learnIndexError" role="alert" style="color:#a32424"></div></form>`;
+ modal.innerHTML=`<form method="dialog"><h3>${p.conflict?'Сверить индекс':p.newProfile?'Запомнить основу профиля':p.newColor?'Запомнить цвет':'Применить индекс'}</h3><div class="mini" style="overflow-wrap:anywhere">${esc(p.index)} · № ${esc(row.number)}</div><p class="mini">${p.catalog==='UK'?'UK — отдельный справочник.':'Обычный профиль.'} На листе: ${esc(row.sourceCode||row.code||'—')} · ${esc(row.sourceColor||row.color||'—')}. Подтверди точный код и полное название цвета. Известные соответствия не перезаписываются.</p><label>Код профиля ${p.known?'· уже известен':'· новая основа'}</label><input id="learnIndexProfile" value="${esc(p.profile)}" list="learnIndexProfileCodes" ${p.known?'readonly':''} required><datalist id="learnIndexProfileCodes">${orderCatalogCodes(p.catalog==='UK'?'UK':String(row.coatType||row.sourceType||'')).map(c=>`<option value="${esc(c)}">`).join('')}</datalist>${p.catalog==='STD'&&indexLetterCode(p.profile)?`<label>Система профиля${p.profile==='Sz'?' · Szczeblina':''}</label><select id="learnIndexSystem" ${indexKnownSystem(p.base)?'disabled':''}><option value="">Выбрать</option><option value="HST" ${p.system==='HST'?'selected':''}>HST</option><option value="SLIDE" ${p.system==='SLIDE'?'selected':''}>SLIDE</option></select>`:''}<label>${p.index.includes('_')?'Цвета Wew/Zew через /':'Полное название цвета'}</label><input id="learnIndexColor" value="${esc(p.color)}" required><div class="mini topspace">${p.suffix&&!p.exact?'Ранее по этому окончанию: '+esc(p.suffix)+'. ':''}${p.conflict?'⚠ Есть расхождение — обязательно сверь с оригиналом. ':''}Применится к выбранной строке и совместимым строкам с тем же индексом в этой ожидаемой доставке. Заказы, выдачи и старые принятые доставки автоматически не меняются.</div><div class="flex topspace"><button type="submit" class="primary">✓ Подтвердить и запомнить</button><button type="button" id="learnIndexCancel">Отмена</button></div><div class="mini topspace" id="learnIndexError" role="alert" style="color:#a32424"></div></form>`;
  document.body.append(modal);modal.addEventListener('close',()=>{
   modal.remove();
   if(fromSettings){if(savedOK)indexPaintSettings();restorePosition();return;}
@@ -2370,9 +2394,12 @@ function skladLearnIndex(id,i){
   const profile=modal.querySelector('#learnIndexProfile').value.trim(),color=modal.querySelector('#learnIndexColor').value.trim();
   if(p.conflict&&!confirm('Ты сверила индекс с оригинальным листом? Прежние подтверждённые соответствия не будут перезаписаны.'))return;
   if(p.suffix&&!p.exact&&skladColorKey(p.suffix,'')!==skladColorKey(color,'')&&!confirm('Окончание индекса раньше означало «'+p.suffix+'». Сохранить новый полный индекс с другим цветом? Общее окончание станет неоднозначным.'))return;
-  const family=p.catalog==='UK'?'':/^R-1550/.test(p.base)?'Sm':/^R-1537/.test(p.base)?'IL/MD':'';
-  const kind=String(row.coatType||row.sourceType||'');if(family&&kind&&profileFamily(kind)!==family)throw Error('Вид профиля противоречит семейству индекса. Сначала исправь вид в строке доставки.');
-  const saved=indexAddConfirmed(p,profile,color);
+  const chosenSystem=modal.querySelector('#learnIndexSystem')?.value||p.system||'';
+  const kind=String(row.coatType||row.sourceType||'');
+  if(chosenSystem&&indexSystem(kind)&&indexSystem(kind)!==chosenSystem)throw Error('Система противоречит исходной строке доставки.');
+  const family=p.catalog==='UK'?'':indexFamily(p.base,profile,chosenSystem||kind);
+  if(family&&kind&&profileFamily(kind)!==family)throw Error('Вид профиля противоречит семейству индекса. Сначала исправь вид в строке доставки.');
+  const saved=indexAddConfirmed(p,profile,color,chosenSystem);
   for(const candidate of d.items||[]){
    if(candidate!==row&&(d.status==='received'||candidate.excluded||String(candidate.index||'').trim().toUpperCase()!==p.index||!indexEligible(candidate,d.type)||indexCatalog(candidate)!==p.catalog||candidate.indexConflict||!indexColorCompatible(indexSourceColor(candidate,p.catalog),saved.color,p.catalog)||(candidate.code||candidate.sourceCode)&&deliveryProfileKey(p.catalog==='UK'?(candidate.code||candidate.sourceCode):(candidate.sourceCode||candidate.code))!==deliveryProfileKey(saved.profile)))continue;
    const changed=candidate.code!==saved.profile||candidate.color!==saved.color;
@@ -2388,7 +2415,7 @@ function skladLearnIndex(id,i){
 }
 function indexPaintSettings(){
  const root=document.getElementById('learnIndexPanel');if(!root)return;
- const pending=new Map();for(const d of deliveries)for(const [i,x] of (d.items||[]).entries()){const p=indexProposal(x,d.type);if(p&&(p.pending||p.needsApply||p.conflict)&&!pending.has(p.catalog+':'+p.index))pending.set(p.catalog+':'+p.index,{p,d,i});}
+ const pending=new Map();for(const d of deliveries)for(const [i,x] of (d.items||[]).entries()){const p=indexProposal(x,d.type);const historicalKnown=d.status==='received'&&p?.known&&p.exact&&!p.pending&&!p.conflict&&deliveryProfileKey(x.code)===deliveryProfileKey(p.known)&&indexColorCompare(x.color,p.catalog)===indexColorCompare(p.exact,p.catalog);if(p&&!historicalKnown&&(p.pending||p.needsApply||p.conflict)&&!pending.has(p.catalog+':'+p.index))pending.set(p.catalog+':'+p.index,{p,d,i});}
  const learned=Object.entries(indexLearned.profiles),colorEntries=Object.entries(indexLearned.colors),ukProfiles=Object.entries(indexLearned.uk.profiles),ukColors=Object.entries(indexLearned.uk.colors);
  root.querySelector('#indexStats').textContent='Основ профилей: '+(Object.keys(INDEX_PROFILE_SEED).length+learned.length)+' (новых '+learned.length+') · полных индексов цвета: '+(Object.keys(INDEX_COLOR_SEED).length+colorEntries.length)+' (новых '+colorEntries.length+') · UK: '+ukProfiles.length+' основ, '+ukColors.length+' цветов · ожидают подтверждения: '+pending.size;
  const list=root.querySelector('#indexPending');list.replaceChildren();if(indexReadError){list.textContent='Ошибка чтения справочника: '+indexReadError;return;}
@@ -2413,7 +2440,7 @@ function indexPaintSaved(){
  for(const x of matches){
   const line=document.createElement('div');line.className='index-lookup-row';
   const key=document.createElement('b');key.textContent=x.k;
-  const name=document.createElement('div');name.textContent=(x.profile||'Профиль не подтверждён')+(x.color?' · '+x.color:'');
+  const name=document.createElement('div');name.textContent=(x.profile||'Профиль не подтверждён')+(x.profile==='Sz'?' (Szczeblina)':'')+(x.c==='STD'&&indexKnownSystem(x.mode==='profiles'?x.k:indexBaseOf(x.k))?' · '+indexKnownSystem(x.mode==='profiles'?x.k:indexBaseOf(x.k)):'')+(x.color?' · '+x.color:'');
   const meta=document.createElement('div');meta.className='mini';meta.textContent=(x.c==='UK'?'UK':'Обычный')+' · '+(x.mode==='profiles'?'Основа профиля':'Полный индекс цвета')+' · '+x.origin;
   line.append(key,name,meta);saved.append(line);
  }
