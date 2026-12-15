@@ -94,7 +94,7 @@
 </style><style id="delivery-manual-plan-style">.delivery-manual-plan summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.5}.delivery-manual-plan summary:focus-visible{outline:2px solid #176f9b;outline-offset:3px;border-radius:5px}.delivery-manual-plan[open] summary{margin-bottom:8px}.delivery-manual-plan summary .mini{font-weight:400}</style><style>.backup-stats{background:#f2f6fb;border:1px solid #cdddeb;border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;margin:8px 0}
 .backup-rule{border-left:4px solid #c48d32;background:#fffaf0;padding:10px 12px;border-radius:7px;font-size:13px}
 #secureBackupPanel details>summary{cursor:pointer;padding:8px 0}#secureBackupPanel input[type=file]{max-width:100%;margin:6px 0 12px}#backupApply:disabled{opacity:.45;cursor:not-allowed}
-</style><style id="drive-backup-style">.drive-backup-box{margin:16px 0;border:1px solid #c6deec;border-radius:13px;padding:13px;background:#f1f8fc}.drive-backup-box h3{margin:0 0 9px}.drive-backup-status{margin-top:12px;padding:10px 12px;border-radius:9px;background:#e7eef4;color:#28475a;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.drive-backup-status.drive-ok{background:#dff2e8;color:#11613b}.drive-backup-status.drive-warn{background:#fff1cf;color:#794f13}.drive-backup-status.drive-error{background:#ffe3e3;color:#9e2633}.drive-backup-box button{font-size:13px}.drive-backup-box .mini{line-height:1.55}</style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><header><div class="flex spread"><div><h1>📦 Склад</h1><small>Учёт заказов по производственным датам · v15.12.05</small></div><div class="delivery-nav"><button onclick="showOrdersHome()">🏠 Заказы</button><button onclick="showDeliveries()">🚚 Доставки</button><button class="primary" onclick="newOrder()">＋ Заказ</button></div></div></header><main class="wrap"><div id="listview"><div class="card"><div class="flex spread"><b id="summary">Заказы</b><button onclick="showSettings()">⚙ Справочник</button></div><label>Поиск по номеру, дате, профилю, стороне и цвету</label><input id="search" placeholder="Например: 30.11, E 30.11, R72" inputmode="search" autocomplete="off" oninput="scheduleOrderSearch()"><div class="mini">Дата производства, ожидаемой доставки; в «Выданных» также дата фактической выдачи. Пример: 30.11 или 30.11.2026.</div><div class="topspace bar" id="clients"></div><div class="topspace bar" id="statuses"></div><div class="mini topspace">Профиль: пусто → ✓ на складе → 🔵 в палете. Все профили синие — заказ готов к выдаче.</div><div id="deliveryMini" class="mini topspace"></div></div><div id="legacyNotice" class="hidden warningband"></div><div id="emptyDataNotice" class="warningband hidden"><b>На этом устройстве ещё нет рабочей базы.</b><p>Скачай полную копию с основного телефона и восстанови её через ⚙ Справочник → Защита данных. Старые 237 записей автоматически не загружаются.</p><button type="button" onclick="showSettings()">Открыть резервные копии</button></div><details class="card" id="productionImportPanel"><summary>📥 Импорт производственных заказов (из 17 листов)</summary>
+</style><style id="drive-backup-style">.drive-backup-box{margin:16px 0;border:1px solid #c6deec;border-radius:13px;padding:13px;background:#f1f8fc}.drive-backup-box h3{margin:0 0 9px}.drive-backup-status{margin-top:12px;padding:10px 12px;border-radius:9px;background:#e7eef4;color:#28475a;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.drive-backup-status.drive-ok{background:#dff2e8;color:#11613b}.drive-backup-status.drive-warn{background:#fff1cf;color:#794f13}.drive-backup-status.drive-error{background:#ffe3e3;color:#9e2633}.drive-backup-box button{font-size:13px}.drive-backup-box .mini{line-height:1.55}</style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><header><div class="flex spread"><div><h1>📦 Склад</h1><small>Учёт заказов по производственным датам · v15.12.06</small></div><div class="delivery-nav"><button onclick="showOrdersHome()">🏠 Заказы</button><button onclick="showDeliveries()">🚚 Доставки</button><button class="primary" onclick="newOrder()">＋ Заказ</button></div></div></header><main class="wrap"><div id="listview"><div class="card"><div class="flex spread"><b id="summary">Заказы</b><button onclick="showSettings()">⚙ Справочник</button></div><label>Поиск по номеру, дате, профилю, стороне и цвету</label><input id="search" placeholder="Например: 30.11, E 30.11, R72" inputmode="search" autocomplete="off" oninput="scheduleOrderSearch()"><div class="mini">Дата производства, ожидаемой доставки; в «Выданных» также дата фактической выдачи. Пример: 30.11 или 30.11.2026.</div><div class="topspace bar" id="clients"></div><div class="topspace bar" id="statuses"></div><div class="mini topspace">Профиль: пусто → ✓ на складе → 🔵 в палете. Все профили синие — заказ готов к выдаче.</div><div id="deliveryMini" class="mini topspace"></div></div><div id="legacyNotice" class="hidden warningband"></div><div id="emptyDataNotice" class="warningband hidden"><b>На этом устройстве ещё нет рабочей базы.</b><p>Скачай полную копию с основного телефона и восстанови её через ⚙ Справочник → Защита данных. Старые 237 записей автоматически не загружаются.</p><button type="button" onclick="showSettings()">Открыть резервные копии</button></div><details class="card" id="productionImportPanel"><summary>📥 Импорт производственных заказов (из 17 листов)</summary>
 <p class="mini">Это <b>не доставка</b>. Дата из листа означает производственную дату. Сначала проверяем файл, затем добавляем только новые номера; уже существующие заказы, палеты, выдачи, Zwroty и доставки не меняются.</p>
 <label for="productionImportFile">JSON подготовленных заказов</label>
 <input id="productionImportFile" type="file" accept=".json,application/json" onchange="inspectProductionOrders(event)">
@@ -102,7 +102,7 @@
 <label class="mini"><input type="checkbox" id="productionImportApproved" style="width:auto" onchange="productionImportRefresh()"> Перед импортом скачана полная копия текущей базы</label>
 <button type="button" id="productionImportApply" class="primary" disabled onclick="applyProductionOrders()">＋ Добавить новые заказы</button>
 <p class="mini">Пока клиент не указан, заказ попадает в «На проверке». Неясные даты, расхождения по номеру или цвету автоматически не исправляются.</p>
-</details><div id="orders"></div><div id="footerNotice">Данные этого сайта хранятся в браузере. Регулярно скачивай резервную копию JSON.</div></div><div id="editor" class="hidden"><div class="flex spread"><h2 id="editTitle">Новый заказ</h2><button onclick="goHome()">← Назад</button></div><div class="card"><div class="grid"><div><label>Клиент</label><select id="client"></select><div class="mini" style="margin-top:5px">Можно оставить неуказанным. Заказ сохранится на проверке, но его нельзя будет выдать.</div></div><div><label>Производственная дата *</label><input type="date" id="date"></div><div class="full"><label>Номер заказа *</label><input id="number" placeholder="Номер заказа" oninput="renderLinkedDeliverySuggestions()"></div><div class="full"><label>Описание</label><input id="description" placeholder="Например, zew. / dw. / st." oninput="hintColorFromDescription()"></div><div class="full"><label>Цвет (полное название или сокращение)</label><input id="orderColor" autocomplete="off" placeholder="Например: woo, malt, black…" oninput="showColorSuggestions('orderColor','orderColorSuggest');renderLinkedDeliverySuggestions()" onblur="normalizeColorLater('orderColor','orderColorSuggest')"><div id="orderColorSuggest" class="color-hits"></div><div class="mini">Старые описания не меняются. Выбери вариант из подсказки — сохранится полное название.</div></div><div class="full"><label><input id="standard" type="checkbox" style="width:auto"> st. — стандартный заказ</label><label><input id="extraNew" type="checkbox" style="width:auto"> + Nowe — часть профилей будет оклеена заново</label><label><input id="review" type="checkbox" style="width:auto"> Требует проверки</label></div><div class="full"><label>Шаблон (для A)</label><div class="flex"><button onclick="applyTemplate('HST')">＋ HST</button><button onclick="applyTemplate('SLIDE')">＋ SLIDE</button></div></div></div><div id="deliveryLinksEditor" class="editor-links hidden"></div><h3>Что входит в заказ</h3><div id="editParts"></div><div class="grid topspace"><div><label>Код профиля</label><input id="partCode" list="orderProfileCodes" placeholder="R72, L281…"><datalist id="orderProfileCodes"></datalist><label>Полный индекс (если известен)</label><input id="orderPartIndex15" placeholder="R-…-…" oninput="showOrderWarehouse15()"><div class="mini" id="orderWarehouseHint15">Без индекса — ручной выбор, не исключаем.</div><div class="mini">Подсказки по виду: IL/MD, Sm или UK. Другой код можно вписать вручную.</div><datalist id="profileCodes"></datalist></div><div style="align-self:end"><button onclick="addPart()">＋ Добавить позицию</button></div></div><div class="topspace muted">Профиль: пусто → ✓ на складе → 🔵 в палете → пусто. Когда все профили синие, заказ автоматически считается собранным. Zwrot отмечается отдельно.</div><hr><div class="grid"><div><label>Количество палет</label><input id="pallets" type="number" min="0" placeholder="1"></div><div><label>Состояние</label><select id="stage"><option value="work">В работе</option><option value="ready">Готов (ещё не на палете)</option><option value="pallet">🔵 Весь заказ на палете</option><option value="issued">Выдан</option></select></div><div class="full muted" id="stageHint">Для заказов с профилями статус определяется автоматически по отметкам.</div></div><div id="issuedDateWrap" class="hidden"><label>Фактическая дата выдачи</label><input id="issuedDate" type="date"><div class="mini">Для старых заказов дата заполняется вручную. Без неё заказ попадёт в группу «Дата выдачи не указана».</div></div><label>Общая палета / уточнение палет</label><input id="palletInfo" placeholder="Например, 1p wspólna dla 3 zamówień"><div class="shared-box"><div class="flex spread"><button type="button" class="shared-link-button" onclick="toggleSharedPalletEditor()">🔗 Общая палета</button><span class="mini" id="sharedSummary">Не связана с другими заказами</span></div><div id="sharedPanel" class="hidden shared-panel"><p class="mini">Запиши количество физических палет и номера остальных заказов, которые лежат вместе с этим. Текущий заказ будет добавлен автоматически. Во всех связанных заказах данные появятся сами.</p><div class="grid"><div><label>Всего общих палет *</label><input id="sharedCount" type="number" min="1" step="1" value="1"></div><div class="full"><label>Номера остальных заказов *</label><textarea id="sharedMembers" placeholder="1918935, 1918955" rows="2"></textarea><div class="mini">Через запятую, пробел или с новой строки. Заказы должны уже существовать в базе.</div></div></div><div class="flex topspace"><button type="button" onclick="hideSharedPanel()">Свернуть</button><button type="button" class="danger" id="sharedRemove" onclick="detachSharedPallet()">Отвязать этот заказ</button></div></div><p class="mini" id="sharedStatus"></p></div><label>Примечание</label><textarea id="note" placeholder="Необязательно"></textarea><div class="flex topspace"><button class="primary" onclick="saveOrder()">💾 Сохранить заказ</button><button class="danger" id="deleteBtn" onclick="deleteOrder()">Удалить</button></div></div></div><div id="settings" class="hidden"><div class="flex spread"><h2>Справочник</h2><button onclick="goHome()">← Назад</button></div><div class="card"><b>Клиенты</b><div class="muted">A · B · C · D · E · H2</div><h3>Профили</h3><p class="mini">Нажми ✏️ рядом с кодом, чтобы исправить его или перенести в другую группу. При переименовании можно исправить этот код и в заказах с доставками.</p><div id="groups"></div><label>Группа</label><select id="groupPick"></select><label>Новый код</label><div class="flex"><input id="newProfile" placeholder="Код"><button onclick="addProfile()">Добавить</button></div><p class="muted">Изменения справочника сохраняются в браузере. Перед массовыми исправлениями полезно скачать полную копию.</p></div><details class="card" id="colorsPanel15"><summary><b>🎨 Справочник цветов</b></summary><p class="muted">Оригинальные названия и твои сокращения. Введи первые буквы в заказе — появятся варианты.</p><div id="colorDictionary"></div><label>Палитра нового цвета</label><select id="colorNewCatalog"><option value="">Обычная</option><option value="UK">UK</option></select><label>Новое полное название</label><input id="colorNewName" placeholder="Например, Woodec Turner Oak Malt"><label>Сокращения через запятую</label><input id="colorNewAliases" placeholder="Например, malt, wtom"><div class="topspace"><button onclick="addColor()">＋ Добавить цвет</button></div></details><div class="card" id="secureBackupPanel"><h3>🛡️ Защита данных склада</h3>
+</details><div id="orders"></div><div id="footerNotice">Данные этого сайта хранятся в браузере. Регулярно скачивай резервную копию JSON.</div></div><div id="editor" class="hidden"><div class="flex spread"><h2 id="editTitle">Новый заказ</h2><button onclick="goHome()">← Назад</button></div><div class="card"><div class="grid"><div><label>Клиент</label><select id="client"></select><div class="mini" style="margin-top:5px">Можно оставить неуказанным. Заказ сохранится на проверке, но его нельзя будет выдать.</div></div><div><label>Производственная дата *</label><input type="date" id="date"></div><div class="full"><label>Номер заказа *</label><input id="number" placeholder="Номер заказа" oninput="renderLinkedDeliverySuggestions()"></div><div class="full"><label>Описание</label><input id="description" placeholder="Например, zew. / dw. / st." oninput="hintColorFromDescription()"></div><div class="full"><label>Цвет (полное название или сокращение)</label><input id="orderColor" autocomplete="off" placeholder="Например: woo, malt, black…" oninput="showColorSuggestions('orderColor','orderColorSuggest');renderLinkedDeliverySuggestions()" onblur="normalizeColorLater('orderColor','orderColorSuggest')"><div id="orderColorSuggest" class="color-hits"></div><div class="mini">Старые описания не меняются. Выбери вариант из подсказки — сохранится полное название.</div></div><div class="full"><label><input id="standard" type="checkbox" style="width:auto"> st. — стандартный заказ</label><label><input id="extraNew" type="checkbox" style="width:auto"> + Nowe — часть профилей будет оклеена заново</label><label><input id="review" type="checkbox" style="width:auto"> Требует проверки</label></div><div class="full"><label>Шаблон (для A)</label><div class="flex"><button onclick="applyTemplate('HST')">＋ HST</button><button onclick="applyTemplate('SLIDE')">＋ SLIDE</button></div></div></div><div id="deliveryLinksEditor" class="editor-links hidden"></div><h3>Что входит в заказ</h3><div id="editParts"></div><div class="grid topspace"><div><label>Код профиля</label><input id="partCode" list="orderProfileCodes" placeholder="R72, L281…"><datalist id="orderProfileCodes"></datalist><div class="mini" id="orderWarehouseHint15" aria-live="polite"></div><div class="mini">Подсказки по виду: IL/MD, Sm или UK. Другой код можно вписать вручную.</div><datalist id="profileCodes"></datalist></div><div style="align-self:end"><button onclick="addPart()">＋ Добавить позицию</button></div></div><div class="topspace muted">Профиль: пусто → ✓ на складе → 🔵 в палете → пусто. Когда все профили синие, заказ автоматически считается собранным. Zwrot отмечается отдельно.</div><hr><div class="grid"><div><label>Количество палет</label><input id="pallets" type="number" min="0" placeholder="1"></div><div><label>Состояние</label><select id="stage"><option value="work">В работе</option><option value="ready">Готов (ещё не на палете)</option><option value="pallet">🔵 Весь заказ на палете</option><option value="issued">Выдан</option></select></div><div class="full muted" id="stageHint">Для заказов с профилями статус определяется автоматически по отметкам.</div></div><div id="issuedDateWrap" class="hidden"><label>Фактическая дата выдачи</label><input id="issuedDate" type="date"><div class="mini">Для старых заказов дата заполняется вручную. Без неё заказ попадёт в группу «Дата выдачи не указана».</div></div><label>Общая палета / уточнение палет</label><input id="palletInfo" placeholder="Например, 1p wspólna dla 3 zamówień"><div class="shared-box"><div class="flex spread"><button type="button" class="shared-link-button" onclick="toggleSharedPalletEditor()">🔗 Общая палета</button><span class="mini" id="sharedSummary">Не связана с другими заказами</span></div><div id="sharedPanel" class="hidden shared-panel"><p class="mini">Запиши количество физических палет и номера остальных заказов, которые лежат вместе с этим. Текущий заказ будет добавлен автоматически. Во всех связанных заказах данные появятся сами.</p><div class="grid"><div><label>Всего общих палет *</label><input id="sharedCount" type="number" min="1" step="1" value="1"></div><div class="full"><label>Номера остальных заказов *</label><textarea id="sharedMembers" placeholder="1918935, 1918955" rows="2"></textarea><div class="mini">Через запятую, пробел или с новой строки. Заказы должны уже существовать в базе.</div></div></div><div class="flex topspace"><button type="button" onclick="hideSharedPanel()">Свернуть</button><button type="button" class="danger" id="sharedRemove" onclick="detachSharedPallet()">Отвязать этот заказ</button></div></div><p class="mini" id="sharedStatus"></p></div><label>Примечание</label><textarea id="note" placeholder="Необязательно"></textarea><div class="flex topspace"><button class="primary" onclick="saveOrder()">💾 Сохранить заказ</button><button class="danger" id="deleteBtn" onclick="deleteOrder()">Удалить</button></div></div></div><div id="settings" class="hidden"><div class="flex spread"><h2>Справочник</h2><button onclick="goHome()">← Назад</button></div><div class="card"><b>Клиенты</b><div class="muted">A · B · C · D · E · H2</div><h3>Профили</h3><p class="mini">Нажми ✏️ рядом с кодом, чтобы исправить его или перенести в другую группу. При переименовании можно исправить этот код и в заказах с доставками.</p><div id="groups"></div><label>Группа</label><select id="groupPick"></select><label>Новый код</label><div class="flex"><input id="newProfile" placeholder="Код"><button onclick="addProfile()">Добавить</button></div><p class="muted">Изменения справочника сохраняются в браузере. Перед массовыми исправлениями полезно скачать полную копию.</p></div><details class="card" id="colorsPanel15"><summary><b>🎨 Справочник цветов</b></summary><p class="muted">Оригинальные названия и твои сокращения. Введи первые буквы в заказе — появятся варианты.</p><div id="colorDictionary"></div><label>Палитра нового цвета</label><select id="colorNewCatalog"><option value="">Обычная</option><option value="UK">UK</option></select><label>Новое полное название</label><input id="colorNewName" placeholder="Например, Woodec Turner Oak Malt"><label>Сокращения через запятую</label><input id="colorNewAliases" placeholder="Например, malt, wtom"><div class="topspace"><button onclick="addColor()">＋ Добавить цвет</button></div></details><div class="card" id="secureBackupPanel"><h3>🛡️ Защита данных склада</h3>
 <p class="muted">Рабочая база хранится в браузере этого устройства. При подключении Google Диска будут создаваться отдельные резервные копии; <b>синхронизации заказов между устройствами нет</b>.</p>
 <div id="currentBackupStats" class="backup-stats">Проверка текущих данных…</div>
 <div class="topspace"><button class="primary" type="button" onclick="exportData()">⬇ Скачать полную копию склада (.json)</button></div>
@@ -475,7 +475,7 @@ function showNoteArchive(){const field=document.getElementById('note');let detai
 function newOrder(returnOrderId=null){
  returnAfterEditor='listview';
  if(!document.getElementById('listview').classList.contains('hidden'))rememberListPosition(returnOrderId);
- editingId=null;editParts=[];document.getElementById('orderPartIndex15').value='';showOrderWarehouse15();document.getElementById('editTitle').textContent='Новый заказ';
+ editingId=null;editParts=[];document.getElementById('editTitle').textContent='Новый заказ';
  document.getElementById('client').innerHTML='<option value="">— Клиент не указан —</option>'+clients.map(c=>`<option>${c}</option>`).join('');document.getElementById('client').value='';
  for(const id of ['number','description','pallets','note','palletInfo','orderColor'])document.getElementById(id).value='';document.getElementById('pallets').value='1';document.getElementById('orderColorSuggest').innerHTML='';
  for(const id of ['standard','extraNew','review'])document.getElementById(id).checked=false;
@@ -499,14 +499,8 @@ function setEditPartState(i,value){
  const p=editParts[i];if(!p)return;
  p.done=value!=='work';p.pallet=value==='pallet';renderEditor();
 }
-function addPart(){const input=document.getElementById('partCode'),idxField=document.getElementById('orderPartIndex15');const index=warehouseIndexKey15(idxField.value);let code=input.value.trim();
- const info=index?warehouseClass15(index):null;
- if(!code&&index)code=warehouseProfile15(index,info);
- if(!code){if(index)alert('Укажи код профиля для этого индекса.');return;}
- const conflict=info&&warehouseCodeConflict15(code,index,info);
- if(info&&!conflict&&['Standard','Surowka'].includes(info.status)){toast(info.status==='Standard'?'Standard — позиция не добавлена':'Surowka — позиция не добавлена');input.value='';idxField.value='';showOrderWarehouse15();return;}
- if(index&&(!info||info.status==='Unknown'||conflict)){document.getElementById('review').checked=true;toast('Индекс требует уточнения — позиция сохранена, заказ на проверке');}
- editParts.push({code,done:false,pallet:false,return:false,...(index?{index,warehouseReview:!!(conflict||info.status==='Unknown')}: {})});input.value='';idxField.value='';showOrderWarehouse15();renderEditor();} 
+function addPart(){const input=document.getElementById('partCode'),code=input.value.trim();if(!code)return;
+ editParts.push({code,done:false,pallet:false,return:false});input.value='';renderEditor();showOrderWarehouse15();}
 function applyTemplate(name){if(document.getElementById('client').value!=='A'){toast('Шаблоны предназначены для клиента A');return}const existing=new Set(editParts.map(p=>p.code));for(const code of templates[name])if(!existing.has(code))editParts.push({code,done:false,pallet:false,return:false});renderEditor();toast(`Шаблон ${name} добавлен`)}
 
 // Исправление 10.11.2026: производственная дата не должна разрывать связь
@@ -2464,7 +2458,7 @@ function validateFactoryWarehouse15(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Неверный формат распределения заводских индексов по складам.');
  const clean={};
  for(const [k,v] of Object.entries(raw)){
-  if(!/^[A-Z0-9][A-Z0-9_-]{2,40}$/.test(k)||!['Standard','Nietyp',''].includes(v))throw Error('Некорректная запись склада: '+k);
+  if(!/^[A-Z0-9][A-Z0-9_-]{2,40}$/.test(k)||!['Standard','Nietyp','Techniczny',''].includes(v))throw Error('Некорректная запись склада: '+k);
   clean[k]=v;
  }
  return clean;
@@ -2472,9 +2466,9 @@ function validateFactoryWarehouse15(raw){
 function readFactoryWarehouse15(){return validateFactoryWarehouse15(read(FACTORY_WH_KEY,{}));}
 function setFactoryWarehouse15(index,value){
  const m=factoryByIndex.get(index)||deliveryWarehouseEvidence15().get(index);
- if(!m||m.material_status!=='oklejony'||m.system==='UK')throw Error('Склад назначается только оклеенным профилям обычного каталога.');
+ if(!m||m.material_status!=='oklejony')throw Error('Склад назначается только оклеенным профилям.');
  const next=readFactoryWarehouse15();
- if(value==='Standard'&&deliveryWarehouseEvidence15().has(index))throw Error('Этот индекс есть в наших доставках (Nietyp). Сначала уточни противоречие.');
+ if(['Standard','Techniczny'].includes(value)&&deliveryWarehouseEvidence15().has(index))throw Error('Этот индекс есть в наших доставках (Nietyp). Сначала уточни противоречие.');
  next[index]=value;
  const json=JSON.stringify(validateFactoryWarehouse15(next));
  localStorage.setItem(FACTORY_WH_KEY,json);
@@ -2781,7 +2775,7 @@ status('Не подключено. Подключи Google Диск на ОСН�
   const grouped=Array.isArray(doc.orders)?doc.orders:Array.isArray(doc.items)?doc.items:null;
   if(!grouped||!grouped.length||grouped.length>15000)throw Error('Нужен непустой массив orders или items (не больше 15000).');
   const byNumber=new Map(), problems=[], inputNumbers=new Set();
-  let sourceLines=0,standardSkipped=0,surowkaSkipped=0,warehouseUnknown=0,allStandardOrders=0;const warehouseEvidence=deliveryWarehouseEvidence15();
+  let sourceLines=0,standardSkipped=0,surowkaSkipped=0,technicalSkipped=0,warehouseUnknown=0,allStandardOrders=0;const warehouseEvidence=deliveryWarehouseEvidence15();
   for(let i=0;i<grouped.length;i++){
    const record=grouped[i];
    if(!record||typeof record!=='object'||Array.isArray(record))throw Error('Неверная запись № '+(i+1));
@@ -2813,16 +2807,19 @@ status('Не подключено. Подключи Google Диск на ОСН�
     const p=typeof entry==='string'?{code:entry}:entry;
     if(!p||typeof p!=='object'||Array.isArray(p))throw Error('№ '+number+': некорректный профиль.');
     const index=warehouseIndexKey15(p.index||p.sourceIndex||p.fullIndex||(!list?record.index:''));
-    const info=warehouseClass15(index,warehouseEvidence);
+    let info=warehouseClass15(index,warehouseEvidence);
     const code=string(p.code||p.profile)||warehouseProfile15(index,info);
+    if(!index)info=manualWarehouse16({...group,coatSide:string(p.coatSide||p.side||group.coatSide),coatType:string(p.coatType||p.type||group.coatType),color:string(p.color||group.color)},{...p,code},warehouseEvidence);
+    if(technicalCode16(code)&&!warehouseEvidence.has(index))info={status:'Techniczny',reason:'Технический профиль'};
     if(!code)throw Error('№ '+number+': есть строка без кода профиля.');
     const conflict=warehouseCodeConflict15(code,index,info);
     if(!conflict&&info.status==='Standard'){standardSkipped++;continue;}
     if(!conflict&&info.status==='Surowka'){surowkaSkipped++;continue;}
-    const warehouseReview=info.status==='Unknown'||conflict;
+    if(!conflict&&info.status==='Techniczny'){technicalSkipped++;continue;}
+    const warehouseReview=['Unknown','PossibleStandard'].includes(info.status)||conflict;
     if(warehouseReview){warehouseUnknown++;group.review=true;}
     // Количество и текст исходной строки храним отдельно, без изменения текущего интерфейса палет.
-    group.parts.push({code,qty:string(p.qty??p.quantity),sourceDetails:string(p.details),done:false,pallet:false,return:false,...(index?{index}:{}),warehouseReview});
+    group.parts.push({code,qty:string(p.qty??p.quantity),sourceDetails:string(p.details),done:false,pallet:false,return:false,...(index?{index}:{}),...(p.coatSide||p.side?{coatSide:string(p.coatSide||p.side)}:{}),...(p.coatColor?{coatColor:string(p.coatColor)}:{}),warehouseReview});
    }
   }
   const existed=new Set(orders.map(o=>numberKey(o.number)));
@@ -2842,13 +2839,13 @@ status('Не подключено. Подключи Google Диск на ОСН�
    if(!group.color)group.review=true;
    add.push(group);
   }
-  return {add,existing,ambiguous,unrecognized,sourceLines,inputNumbers:inputNumbers.size,standardSkipped,surowkaSkipped,warehouseUnknown,allStandardOrders};
+  return {add,existing,ambiguous,unrecognized,sourceLines,inputNumbers:inputNumbers.size,standardSkipped,surowkaSkipped,technicalSkipped,warehouseUnknown,allStandardOrders};
  }
  function summary(result){
   const t=[
     'В ИСХОДНОМ ФАЙЛЕ: '+result.inputNumbers+' номеров, '+result.sourceLines+' строк профилей.',
     'БУДЕТ ДОБАВЛЕНО: '+result.add.length+' новых заказов ('+result.add.reduce((n,o)=>n+o.parts.length,0)+' профилей).',
-    'ПРОПУЩЕНО — Standard: '+result.standardSkipped+' строк; Surowka: '+result.surowkaSkipped+'; без наших позиций: '+result.allStandardOrders+' заказов.',
+    'ПРОПУЩЕНО — Standard: '+result.standardSkipped+' строк; Techniczny: '+result.technicalSkipped+'; Surowka: '+result.surowkaSkipped+'; без наших позиций: '+result.allStandardOrders+' заказов.',
     'НЕИЗВЕСТНЫЙ склад/индекс: '+result.warehouseUnknown+' строк — сохранены для проверки, не исключены.',
     'ПРОПУЩЕНО — уже в базе: '+result.existing.length+'. Данные этих заказов не меняются.',
     'НЕ БУДЕТ ДОБАВЛЕНО — противоречия: '+result.ambiguous.length+'.',
@@ -3495,7 +3492,7 @@ function warehouseIndexKey15(v){return String(v??'').trim().toUpperCase();}
 function deliveryWarehouseEvidence15(){
  const map=new Map();
  const add=x=>{const index=warehouseIndexKey15(x.index);if(!indexFullPattern.test(index)||x.excluded)return;
- const kind=String(x.coatType||x.sourceType||'');if(kind.toUpperCase()==='UK')return;
+ const kind=String(x.coatType||x.sourceType||'');
  const material=index.split('-')[1],base=material.slice(0,7);
  map.set(index,{index,base,material,suffix:index.split('-')[2],profile:String(x.code||x.sourceCode||''),system:({'IL':'AD','MD':'MD','Sm':'Smart','Slide':'SLIDE','Hst':'HST'})[kind]||kind,side:x.coatSide||x.sourceSide||'',color_source:x.color||x.sourceColor||'',description:x.sourceProfile||x.details||'',core:'',material_status:'oklejony',source:'delivery',verification:'delivery_transcribed',warehouse_hint:'Наша доставка — Nietyp'});};
  for(const row of WAREHOUSE_DELIVERY_SEED15)add(row);
@@ -3507,8 +3504,8 @@ function warehouseClass15(index,evidence=deliveryWarehouseEvidence15(),manual=re
  if(!index)return {status:'Unknown',reason:'Полный индекс не указан'};
  if(delivered)return {status:'Nietyp',row:delivered,reason:m?.material_status==='oklejony'?'Есть в нашей доставке; противоречие с заводским списком — не исключать':'Наша доставка'};
  if(m?.material_status==='surowka')return {status:'Surowka',row:m,reason:'Сырьё, только справка'};
- if(m?.system==='UK')return {status:'Unknown',row:m,reason:'UK отдельно'};
  if(Object.hasOwn(manual,index))return {status:manual[index]||'Unknown',row:m,reason:'Ручное назначение'};
+ if(m?.system==='UK')return {status:'Unknown',row:m,reason:'UK отдельно'};
  if(m?.material_status==='oklejony'&&m.verification==='transcribed_normalized'&&!factoryIssueSet.has(index))return {status:'Standard',row:m,reason:'Заводской список стандартов'};
  if(m)return {status:'Unknown',row:m,reason:'Нужна сверка заводской записи'};
  if(indexFullPattern.test(index)){
@@ -3664,37 +3661,132 @@ function paintFactory15(){
  const wh=readFactoryWarehouse15(),evidence=deliveryWarehouseEvidence15();
  const all=[...FACTORY_CATALOG.materials,...[...evidence.values()].filter(m=>!factoryByIndex.has(m.index))];
  const hits=all.filter(m=>{
-  const assignment=warehouseClass15(m.index,evidence,wh),assigned=assignment.status==='Unknown'?'':assignment.status;
-  if(filter==='all'&&(m.material_status==='surowka'||m.system==='UK'))return false;
-  if(filter==='warehouseStandard'&&assigned!=='Standard'||filter==='warehouseNietyp'&&assigned!=='Nietyp')return false;
-  if(filter==='warehouseStandard'&&assigned!=='Standard'||filter==='warehouseNietyp'&&assigned!=='Nietyp'||filter==='warehouseUnset'&&(assigned||m.material_status!=='oklejony'||m.system==='UK'))return false;
-  const issue=factoryIssueSet.has(m.index)||!['transcribed_normalized','delivery_transcribed'].includes(m.verification)||(evidence.has(m.index)&&factoryByIndex.has(m.index));
-  if(filter==='review'&&!issue||filter==='surowka'&&m.material_status!=='surowka'||filter==='oklejony'&&m.material_status!=='oklejony'||filter==='UK'&&m.system!=='UK'||filter==='nietyp'&&!String(m.warehouse_hint).includes('только surowka'))return false;
-  return !query||query.split(' ').every(t=>indexText([m.index,m.profile,factoryProfileCode(m),m.description,m.system,m.system_hypothesis,m.color_source,m.core,m.warehouse_hint].join(' ')).includes(t));
+  const assignment=warehouseClass15(m.index,evidence,wh),assigned=assignment.status;
+  if(rawFactory16(m)&&filter!=='surowka')return false;
+  if(filter==='surowka'&&!rawFactory16(m))return false;
+  if(filter==='warehouseStandard'&&assigned!=='Standard'||filter==='warehouseNietyp'&&assigned!=='Nietyp'||filter==='warehouseTechnical'&&assigned!=='Techniczny')return false;
+  if(filter==='warehouseUnset'&&(assigned!=='Unknown'||m.material_status!=='oklejony'))return false;
+  const confirmed=Object.hasOwn(wh,m.index)&&!!wh[m.index]&&assigned===wh[m.index];
+  const issue=(!confirmed&&!m.slinovaConfirmed&&(factoryIssueSet.has(m.index)||!['transcribed_normalized','delivery_transcribed'].includes(m.verification)))||(evidence.has(m.index)&&factoryByIndex.has(m.index)&&assigned==='Unknown');
+  if(filter==='review'&&!issue||filter==='oklejony'&&m.material_status!=='oklejony'||filter==='UK'&&m.system!=='UK'||filter==='nietyp'&&!String(m.warehouse_hint).includes('только surowka'))return false;
+  return !query||query.split(' ').every(t=>indexText([m.index,m.profile,factoryProfileCode(m),m.description,m.system,m.system_hypothesis,m.color_source,m.core,m.warehouse_hint,m.subsystem,assigned].join(' ')).includes(t));
  });
  root.querySelector('#factoryCount15').textContent='Найдено: '+hits.length+' из '+all.length+(hits.length>100?' · первые 100, уточни поиск':'');
  const list=root.querySelector('#factoryResults15');list.replaceChildren();
  for(const m of hits.slice(0,100)){
   const row=document.createElement('div');row.className='index-lookup-row';const title=document.createElement('b');title.textContent=m.index;
-  const desc=document.createElement('div');desc.textContent=[m.profile||'Профиль уточнить',m.system||'Система уточнить',m.color_source,m.side,m.core].filter(Boolean).join(' · ');
-  const meta=document.createElement('div');meta.className='mini';meta.textContent=[m.material_status,m.warehouse_hint,m.system_hypothesis?'Предположение: '+m.system_hypothesis:'',factoryIssueSet.has(m.index)?'⚠ Сверить оригинал':'',m.page?'лист '+m.page:'Наша доставка',warehouseClass15(m.index,evidence,wh).reason].filter(Boolean).join(' · ');
-  row.append(title,desc,meta);
-  if(m.material_status==='oklejony'&&m.system!=='UK'){
+  const desc=document.createElement('div');desc.textContent=[m.profile||'Профиль уточнить',m.system||'Система уточнить',m.subsystem].filter(Boolean).join(' · ');
+  const fields=document.createElement('div');fields.className='mini';fields.textContent=['Сторона: '+(m.side||'—'),'Цвет оклейки: '+(m.color_source||'—'),'Сердцевина: '+(m.core||'не указана')].join(' · ');
+  const cls=warehouseClass15(m.index,evidence,wh),meta=document.createElement('div');meta.className='mini';meta.textContent=[m.material_status,cls.status,cls.reason,m.page?'лист '+m.page:m.source==='delivery'?'Наша доставка':'Заводская схема'].filter(Boolean).join(' · ');
+  row.append(title,desc,fields,meta);
+  if(m.material_status==='oklejony'){
    const label=document.createElement('label');label.textContent='Склад (можно изменить вручную)';
    const sel=document.createElement('select');sel.setAttribute('aria-label','Склад '+m.index);
-   for(const [value,text] of [['','Не назначен'],['Standard','Standard'],['Nietyp','Nietyp']]){const opt=document.createElement('option');opt.value=value;opt.textContent=text;sel.append(opt);}
-   sel.value=({Standard:'Standard',Nietyp:'Nietyp'})[warehouseClass15(m.index,evidence,wh).status]||'';
-   sel.onchange=()=>{try{setFactoryWarehouse15(m.index,sel.value);if(filter.startsWith('warehouse')){const y=list.scrollTop;paintFactory15();list.scrollTop=y;}toast('Склад сохранён: '+m.index);}catch(e){alert(e.message);sel.value=({Standard:'Standard',Nietyp:'Nietyp'})[warehouseClass15(m.index).status]||'';}};
+   for(const [value,text] of [['','Не назначен'],['Standard','Standard'],['Nietyp','Nietyp'],['Techniczny','Techniczny']]){const opt=document.createElement('option');opt.value=value;opt.textContent=text;sel.append(opt);}
+   sel.value=['Standard','Nietyp','Techniczny'].includes(cls.status)?cls.status:'';
+   sel.onchange=()=>{try{setFactoryWarehouse15(m.index,sel.value);paintFactory15();toast('Склад сохранён: '+m.index);}catch(e){alert(e.message);sel.value=['Standard','Nietyp','Techniczny'].includes(cls.status)?cls.status:'';}};
    row.append(label,sel);
   }
   list.append(row);
  }
+ if(filter==='UK'||filter==='warehouseTechnical'||(filter==='all'&&query.includes('slinova'))){
+  const refs=Object.entries(SLINOVA16).filter(([base,m])=>(filter!=='warehouseTechnical'||m.technical)&&(!query||query.split(' ').every(t=>indexText(base+' '+m.code+' Slinova UK '+(m.technical?'Techniczny':'')).includes(t))));
+  if(refs.length){const h=document.createElement('h4');h.textContent='Slinova · основы REH (без цветовых индексов)';list.append(h);for(const [base,m] of refs){const d=document.createElement('div');d.className='index-lookup-row';d.textContent=base+' · '+m.code+' · '+(m.technical?'Techniczny':'Рабочий профиль UK');list.append(d);}}
+ }
 }
 (()=>{
- const panel=document.createElement('details');panel.className='card';panel.id='factoryPanel15';panel.innerHTML='<summary><b>🏭 Заводской каталог · 980 заводских индексов / 140 групп + доставки</b></summary><p class="mini">19 фото заводских стандартов: оклеенные однозначные индексы — Standard, наши доставки — Nietyp. 18 спорных записей требуют уточнения. Surowka только для справки, скрыта в обычном списке. Ручные назначения сохраняются в полной копии; существующие заказы не изменяются. UK отдельно. Новые производственные заказы: Standard пропускается только по полному индексу.</p><label>Поиск по индексу, профилю, цвету</label><input id="factoryQuery15" placeholder="R82, 1537115, WINCHES…"><label>Показать</label><select id="factoryFilter15"><option value="all">Рабочие позиции (без Surowka и UK)</option><option value="oklejony">Оклеенные</option><option value="surowka">Surowka — справка</option><option value="warehouseStandard">Standard</option><option value="warehouseNietyp">Nietyp</option><option value="warehouseUnset">Оклеенные без назначения</option><option value="nietyp">Кандидаты Nietyp — только surowka</option><option value="UK">UK</option><option value="review">Спорные</option></select><p class="mini" id="factoryCount15"></p><div id="factoryResults15" style="max-height:420px;overflow:auto"></div>';
+ const panel=document.createElement('details');panel.className='card';panel.id='factoryPanel15';panel.innerHTML='<summary><b>🏭 Заводской каталог · 980 заводских индексов / 140 групп + доставки</b></summary><p class="mini">19 фото заводских стандартов: оклеенные однозначные индексы — Standard, наши доставки — Nietyp. Подтверждённые назначения снимают вопрос о складе. Surowka только для справки. Techniczny не входит в наши заказы. В ручной форме индексы не нужны: программа проверяет профиль, систему, цвет и сторону. Старые заказы не изменяются.</p><label>Поиск по индексу, профилю, цвету</label><input id="factoryQuery15" placeholder="R82, 1537115, WINCHES…"><label>Показать</label><select id="factoryFilter15"><option value="all">Рабочие позиции (без Surowka)</option><option value="oklejony">Оклеенные</option><option value="surowka">Surowka — справка</option><option value="warehouseStandard">Standard</option><option value="warehouseNietyp">Nietyp</option><option value="warehouseTechnical">Techniczny</option><option value="warehouseUnset">Оклеенные без назначения</option><option value="nietyp">Кандидаты Nietyp — только surowka</option><option value="UK">UK</option><option value="review">Спорные</option></select><p class="mini" id="factoryCount15"></p><div id="factoryResults15"></div>';
  document.getElementById('learnIndexPanel').after(panel);panel.querySelector('#factoryQuery15').oninput=paintFactory15;panel.querySelector('#factoryFilter15').onchange=paintFactory15;panel.ontoggle=()=>{if(panel.open)paintFactory15();};
  const action=document.createElement('button');action.type='button';action.textContent='🔄 Повторно сверить все доставки и Zwroty';action.onclick=()=>{const r=rerunChecks15();toast('Вопросов: '+r.oldCount+' → '+r.newCount+'; заказы и выдача не изменены');};panel.after(action);
 })();
+
+// 15.12.06: user-confirmed Slinova bases. A base is NOT a full coated index.
+const SLINOVA16={
+ '1575602':{code:'R58-80 Slinova'},'1575305':{code:'Skrzydło 80 Slinova'},
+ '1575506':{code:'Inerlok'},'1575626':{code:'Zakrywający'},'1362276':{code:'Wykonczeniowy'},
+ '1560580':{code:'L580'},'1559605':{code:'L605'},
+ '1575507':{code:'Pane seal',technical:true},'1368136':{code:'Tread plate 43',technical:true},
+ '1546725':{code:'Profil termiczny',technical:true},'1557837':{code:'Szyna jezdna',technical:true},'1357843':{code:'Tread plate 26',technical:true}
+};
+function rawFactory16(m){return m?.material_status==='surowka'||m?.material_status==='UK biały';}
+// Only the two confirmed Slinova bases are exclusive enough to resolve uncertain factory names.
+for(const m of FACTORY_CATALOG.materials){
+ if(['1575305','1575602'].includes(m.base)){
+  m.profile=SLINOVA16[m.base].code;m.system='UK';m.subsystem='Slinova';m.slinovaConfirmed=true;
+  if(!m.suffix)m.material_status='bez sufiksu — sprawdzić';
+ }
+}
+function technicalCode16(code){const k=skladColorText(code);return /^(?:parapet\w*|poszerzeni\w*|profil wentylacyjn\w*|pane seal|tread plate(?: 26| 43)?|profil termiczn\w*|szyna jezdna)(?: |$)/.test(k);}
+function slinovaCode16(code){const k=skladColorText(code).replace(/slimova|sliniva/g,'slinova');const a={
+ 'rama 58 80 slinova':'R58-80 Slinova','r58 80 slinova':'R58-80 Slinova','frame 58 80 slinova':'R58-80 Slinova',
+ 'sash 80 slinova':'Skrzydło 80 Slinova','skrzydlo 80 slinova':'Skrzydło 80 Slinova',
+ 'interlock slinova':'Inerlok','inerlock slinova':'Inerlok','interlock':'Inerlok','inerlock':'Inerlok','inerlok':'Inerlok',
+ 'profil zakrywajacy slinova':'Zakrywający','profil wykonczeniowy slinova':'Wykonczeniowy','listwa 580':'L580','listwa 605':'L605'};return a[k]||code;}
+const oldClass16=warehouseClass15;
+warehouseClass15=function(index,evidence=deliveryWarehouseEvidence15(),manual=readFactoryWarehouse15()){
+ index=warehouseIndexKey15(index);const base=index.match(/^R-(\d{7})/)?.[1],sl=SLINOVA16[base],m=factoryByIndex.get(index),delivered=evidence.get(index);
+ if(delivered){if(sl?.technical||technicalCode16(delivered.profile))return {status:'Unknown',row:delivered,reason:'Techniczny, но есть в нашей доставке — уточнить'};return oldClass16(index,evidence,manual);}
+ if(m&&rawFactory16(m))return {status:'Surowka',row:m,reason:'Сырьё / неоклеенный белый профиль'};
+ if(sl?.technical||technicalCode16(m?.profile)||technicalCode16(m?.description))return {status:'Techniczny',row:m||{profile:sl?.code},reason:'Подтверждённый технический профиль'};
+ return oldClass16(index,evidence,manual);
+};
+const oldProfile16=warehouseProfile15;
+warehouseProfile15=function(index,info){const base=String(index||'').match(/^R-(\d{7})/)?.[1];if(['1575305','1575602','1575506','1575626','1362276','1575507','1368136','1546725','1557837','1357843'].includes(base))return SLINOVA16[base].code;return oldProfile16(index,info);};
+const oldConflict16=warehouseCodeConflict15;
+warehouseCodeConflict15=function(code,index,info){if(info?.status==='Techniczny'&&technicalCode16(code))return false;const base=String(index||'').match(/^R-(\d{7})/)?.[1];if(SLINOVA16[base]&&deliveryProfileKey(slinovaCode16(code))===deliveryProfileKey(SLINOVA16[base].code))return false;return oldConflict16(code,index,info);};
+const oldCatalogCodes16=orderCatalogCodes;
+orderCatalogCodes=function(kind){const values=oldCatalogCodes16(kind).filter(c=>!technicalCode16(c));if(String(kind).toUpperCase()==='UK')for(const v of Object.values(SLINOVA16))if(!v.technical&&!values.some(c=>deliveryProfileKey(c)===deliveryProfileKey(v.code)))values.push(v.code);return values;};
+// Exact, conservative color synonyms only; do not compare text prefixes.
+function whColor16(color,kind){const key=skladColorText(color);const aliases={'anth sand':'Antracyt Gładki Struktura Piasku','ant grey':'Antracyt','gold oak':'Złoty Dąb','golden oak':'Złoty Dąb','walnut':'Orzech','nussbaum':'Orzech','winches':'Winchester','mahogany':'Mahoń','mahagoni':'Mahoń','dark oak':'Ciemny dąb','eiche dunkel':'Ciemny dąb','choco bro':'Brąz Czekoladowy','schokobraun':'Brąz Czekoladowy','black um':'Black Ulti Matt','anth glat':'Antracyt gładki'};if(String(kind).toUpperCase()==='UK')return skladColorKey(color,kind);return skladColorKey(aliases[key]||color,kind);}
+function whKind16(kind){const k=skladColorText(kind);return ({ad:'IL',il:'IL',investline:'IL',md:'MD','p line':'MD',smart:'SM',sm:'SM',hst:'HST',slide:'SLIDE',uk:'UK'})[k]||'';}
+function manualWarehouse16(o,p,evidence=deliveryWarehouseEvidence15(),wh=readFactoryWarehouse15()){
+ const code=String(p.code||'').trim();if(!code)return {status:'Unknown',reason:''};
+ if(technicalCode16(code))return {status:'Techniczny',reason:'Технический профиль'};
+ if(p.index){const x=warehouseClass15(p.index,evidence,wh);if(!warehouseCodeConflict15(code,p.index,x))return x;}
+ const a=skladExpected(o,p),kind=whKind16(a.kind),color=whColor16(a.color,a.kind),side=a.side;
+ if(kind==='UK')return {status:'Unknown',reason:'UK: без точного индекса склад не исключаем'};
+ if(!color||(!side&&!a.listwa))return {status:'Unknown',reason:'Уточни цвет и сторону'};
+ const key=deliveryProfileKey(code),rows=[...FACTORY_CATALOG.materials,...evidence.values()];
+ const found=new Map();let hasPotentialRaw=false;
+ for(const m of rows){
+  if(deliveryProfileKey(factoryProfileCode(m))!==key)continue;
+  const mk=whKind16(m.system);if(kind&&mk&&kind!==mk||mk==='UK')continue;
+  if(rawFactory16(m)){hasPotentialRaw=true;continue;}
+  if(m.material_status!=='oklejony')continue;
+  if(!a.listwa&&m.side&&m.side!==side)continue;
+  if(whColor16(m.color_source,a.kind)!==color)continue;
+  found.set(m.index,{...warehouseClass15(m.index,evidence,wh),knownKind:!!mk,knownSide:!!m.side});
+ }
+ const candidates=[...found.values()];const statuses=new Set(candidates.map(x=>x.status));
+ if(statuses.has('Nietyp')&&statuses.size===1)return {status:'Nietyp',reason:'Известное сочетание из нашей доставки'};
+ if(statuses.size===1&&statuses.has('Standard'))return {status:'PossibleStandard',reason:'Совпадает со Standard; индекс / сердцевина не указаны. Уточни, наш ли профиль.'};
+ if(candidates.length)return {status:'Unknown',reason:'Есть разные назначения — не исключаем автоматически'};
+ if(!hasPotentialRaw)return {status:'Unknown',reason:'Нет точного сочетания в каталоге'};
+ return {status:'Unknown',reason:'Возможен Nietyp — нет точного совпадения цвета/стороны'};
+}
+// Keep existing order history even when new warehouse rules are available.
+function unchangedPart16(o,p){const old=editingId&&orders.find(x=>x.id===editingId);if(!old)return false;return old.parts.some(q=>deliveryProfileKey(q.code)===deliveryProfileKey(p.code)&&JSON.stringify(skladExpected(old,q))===JSON.stringify(skladExpected(o,p)));}
+showOrderWarehouse15=function(){const hint=document.getElementById('orderWarehouseHint15'),code=document.getElementById('partCode')?.value?.trim();if(!hint)return;if(!code){hint.textContent='';return;}const r=manualWarehouse16(skladDraft(),{code});hint.textContent=r.status==='PossibleStandard'?'⚠ Возможно Standard · уточни после выбора стороны':r.status==='Techniczny'?'⚠ Techniczny — не наш склад':r.status==='Nietyp'?'✓ Nietyp':r.reason||'';};
+const oldRefresh16=skladRefreshParts;
+skladRefreshParts=function(...args){const result=oldRefresh16(...args),root=document.getElementById('editParts');if(!root)return result;const o=skladDraft(),ev=deliveryWarehouseEvidence15(),wh=readFactoryWarehouse15();for(const [i,row] of [...root.querySelectorAll('.partrow')].entries()){
+ row.querySelector('.warehouse-part16')?.remove();const p=editParts[i];if(!p?.code)continue;const r=manualWarehouse16(o,p,ev,wh);if(r.status==='Nietyp'||!r.reason||unchangedPart16(o,p))continue;
+ const d=document.createElement('div');d.className='warehouse-part16 mini';d.style.cssText='grid-column:1/-1;color:#946500;display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+ d.textContent=p.warehouseKeep16?'✓ Оставить вручную (Nietyp)':(r.status==='PossibleStandard'||r.status==='Standard'?'⚠ Standard? ':r.status==='Techniczny'?'⚠ Techniczny · ':'⚠ ')+r.reason;
+ if(['Standard','PossibleStandard','Techniczny','Surowka'].includes(r.status)){
+ const b=document.createElement('button');b.type='button';b.textContent=p.warehouseKeep16?'Отменить выбор':'Оставить (наш)';b.onclick=()=>{p.warehouseKeep16=!p.warehouseKeep16;skladRefreshParts()};d.append(b);}
+ row.append(d);
+ }showOrderWarehouse15();return result;};
+document.getElementById('partCode').addEventListener('input',showOrderWarehouse15);
+const oldSave16=saveOrder;
+saveOrder=function(...args){
+ const o=skladDraft(),ev=deliveryWarehouseEvidence15(),wh=readFactoryWarehouse15();const candidates=[],unresolved=[];
+ for(const p of editParts){if(!p.code||unchangedPart16(o,p))continue;const r=manualWarehouse16(o,p,ev,wh);if(p.warehouseKeep16){unresolved.push(p);continue;}if(['Standard','PossibleStandard','Techniczny','Surowka'].includes(r.status))candidates.push({p,r});else if(r.status==='Unknown')unresolved.push(p);}
+ if(candidates.length){alert('Проверь перед сохранением:\n'+candidates.map(({p,r})=>p.code+' — '+r.status).join('\n')+'\n\nУдали лишние позиции кнопкой ✕ или нажми «Оставить (наш)», если профиль нужен. Ничего не удалено автоматически.');skladRefreshParts();return;}
+ for(const p of unresolved)p.warehouseReview=true;
+ if(unresolved.length)document.getElementById('review').checked=true;
+ return oldSave16(...args);
+};
+
 // Keep current review filter and viewport after confirming / canceling dialogs.
 const oldLearn15=skladLearnIndex;
 skladLearnIndex=function(...args){
