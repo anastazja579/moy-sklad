@@ -99,7 +99,20 @@
 #dashboard19 .dash19row>div:first-child>strong{font-size:20px;font-weight:900;color:#000}
 #dashboard19 .dash19row>div:first-child .mini{font-size:17px;font-weight:800;line-height:1.35;color:#000;opacity:1}
 #dashboard19 .dash19row>div:first-child .dash19bad{color:#a41425;font-weight:900}
-</style></head><body><header><div class="flex spread"><div><h1>📦 Склад</h1><small>Учёт заказов по производственным датам · v15.12.12</small></div><div class="delivery-nav"><button onclick="showDashboard19()">🏠 Главная</button><button onclick="showOrdersHome()">Заказы</button><button onclick="showDeliveries()">🚚 Доставки</button><button class="primary" onclick="newOrder()">＋ Заказ</button></div></div></header><main class="wrap"><div id="listview"><div class="card"><div class="flex spread"><b id="summary">Заказы</b><button onclick="showSettings()">⚙ Справочник</button></div><label>Поиск по номеру, дате, профилю, стороне и цвету</label><input id="search" placeholder="Например: 30.11, E 30.11, R72" inputmode="search" autocomplete="off" oninput="scheduleOrderSearch()"><div class="mini">Дата производства, ожидаемой доставки; в «Выданных» также дата фактической выдачи. Пример: 30.11 или 30.11.2026.</div><div class="topspace bar" id="clients"></div><div class="topspace bar" id="statuses"></div><div class="mini topspace">Профиль: пусто → ✓ на складе → 🔵 в палете. Все профили синие — заказ готов к выдаче.</div><div id="deliveryMini" class="mini topspace"></div></div><div id="legacyNotice" class="hidden warningband"></div><div id="emptyDataNotice" class="warningband hidden"><b>На этом устройстве ещё нет рабочей базы.</b><p>Скачай полную копию с основного телефона и восстанови её через ⚙ Справочник → Защита данных. Старые 237 записей автоматически не загружаются.</p><button type="button" onclick="showSettings()">Открыть резервные копии</button></div><details class="card" id="productionImportPanel"><summary>📥 Импорт производственных заказов (из 17 листов)</summary>
+</style><style id="dashboard-colors22">
+#dashboard19 .dash19row{color:#111;border-width:1px;border-style:solid;border-left-width:6px;border-radius:12px;padding:12px 10px;box-shadow:none}
+#dashboard19 .dash19row[data-state="ready"]{background:#d6e8ff;border-color:#78a9e3}
+#dashboard19 .dash19row[data-state="listwa"]{background:#fff0bd;border-color:#d6a53c}
+#dashboard19 .dash19row[data-state="pack"]{background:#ddf2df;border-color:#6eae79}
+#dashboard19 .dash19row[data-state="wait"],#dashboard19 .dash19row[data-state="check"]{background:#eee;border-color:#a6a6a6}
+#dashboard19 .dash19row[data-state="brak"]{background:#ffdada;border-color:#d65a63}
+#dashboard19 .dash19row[data-state="empty"]{background:#f5f5f5;border-color:#ddd;opacity:.65}
+#dashboard19 .dash19row>div:first-child,#dashboard19 .dash19row>div:first-child .mini,#dashboard19 .dash19row strong{color:#111}
+#dashboard19 .dash19row .dash19bad{color:#a41425;font-weight:900}
+#dashboard19 .dash19row .dash19bar{background:#00000018}
+#dashboard19 .dash19row .dash19bar>span{background:#2768b6}
+#dashboard19 .dash19row:focus-visible{outline:3px solid #174ea6;outline-offset:2px}
+</style></head><body><header><div class="flex spread"><div><h1>📦 Склад</h1><small>Учёт заказов по производственным датам · v15.12.15</small></div><div class="delivery-nav"><button onclick="showDashboard19()">🏠 Главная</button><button onclick="showOrdersHome()">Заказы</button><button onclick="showDeliveries()">🚚 Доставки</button><button class="primary" onclick="newOrder()">＋ Заказ</button></div></div></header><main class="wrap"><div id="listview"><div class="card"><div class="flex spread"><b id="summary">Заказы</b><button onclick="showSettings()">⚙ Справочник</button></div><label>Поиск по номеру, дате, профилю, стороне и цвету</label><input id="search" placeholder="Например: 30.11, E 30.11, R72" inputmode="search" autocomplete="off" oninput="scheduleOrderSearch()"><div class="mini">Дата производства, ожидаемой доставки; в «Выданных» также дата фактической выдачи. Пример: 30.11 или 30.11.2026.</div><div class="topspace bar" id="clients"></div><div class="topspace bar" id="statuses"></div><div class="mini topspace">Профиль: пусто → ✓ на складе → 🔵 в палете. Все профили синие — заказ готов к выдаче.</div><div id="deliveryMini" class="mini topspace"></div></div><div id="legacyNotice" class="hidden warningband"></div><div id="emptyDataNotice" class="warningband hidden"><b>На этом устройстве ещё нет рабочей базы.</b><p>Скачай полную копию с основного телефона и восстанови её через ⚙ Справочник → Защита данных. Старые 237 записей автоматически не загружаются.</p><button type="button" onclick="showSettings()">Открыть резервные копии</button></div><details class="card" id="productionImportPanel"><summary>📥 Импорт производственных заказов (из 17 листов)</summary>
 <p class="mini">Это <b>не доставка</b>. Дата из листа означает производственную дату. Сначала проверяем файл, затем добавляем только новые номера; уже существующие заказы, палеты, выдачи, Zwroty и доставки не меняются.</p>
 <label for="productionImportFile">JSON подготовленных заказов</label>
 <input id="productionImportFile" type="file" accept=".json,application/json" onchange="inspectProductionOrders(event)">
@@ -234,7 +247,7 @@ function switchStatus(next){
 
 let returnAfterEditor='listview', deliveryReturnScroll=0,deliveryReturnId='';
 let editingProfile=null,editingColor=-1;
-function persist(){warehouseLookupCache=null;skladClearDerived();try{localStorage.setItem(KEY,JSON.stringify(orders));localStorage.setItem(PKEY,JSON.stringify(profiles));localStorage.setItem(RULEKEY,JSON.stringify(sideRules));if(typeof colors!=='undefined')localStorage.setItem(COLKEY,JSON.stringify(colors));if(typeof deliveries!=='undefined')localStorage.setItem(DELKEY,JSON.stringify(deliveries))}catch(e){alert('Не удалось сохранить данные в браузере. Скачай резервную копию JSON.')}}
+function persist(){warehouseLookupCache=null;skladClearDerived();try{localStorage.setItem(KEY,JSON.stringify(orders));localStorage.setItem(PKEY,JSON.stringify(profiles));localStorage.setItem(RULEKEY,JSON.stringify(sideRules));if(typeof colors!=='undefined')localStorage.setItem(COLKEY,JSON.stringify(colors));if(typeof deliveries!=='undefined')localStorage.setItem(DELKEY,JSON.stringify(deliveries));if(window.skladAuditCapture)window.skladAuditCapture()}catch(e){alert('Не удалось сохранить данные в браузере. Скачай резервную копию JSON.')}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function niceDate(d){return d?d.split('-').reverse().join('.'):''}
@@ -1412,6 +1425,7 @@ function indexAddConfirmed(proposal,profile,color,chosenSystem=''){
  const validated=indexValidateLearned(next),json=JSON.stringify(validated);
  localStorage.setItem(INDEX_LEARN_KEY,json);if(localStorage.getItem(INDEX_LEARN_KEY)!==json)throw Error('Справочник не удалось сохранить.');
  indexLearned=validated;
+ if(window.skladAuditCapture)window.skladAuditCapture();
  return {profile:kp||profile,color:indexColorFields(kc||color,catalog==='UK'?'UK':'').color};
 }
 
@@ -2479,12 +2493,13 @@ function setFactoryWarehouse15(index,value){
  const json=JSON.stringify(validateFactoryWarehouse15(next));
  localStorage.setItem(FACTORY_WH_KEY,json);
  if(localStorage.getItem(FACTORY_WH_KEY)!==json)throw Error('Не удалось сохранить склад.');
+ if(window.skladAuditCapture)window.skladAuditCapture();
  return next[index]||'';
 }
 (function(){
 'use strict';
 const CLOSURES_KEY='sklad-daily-closures-v1';
-const allKeys=[KEY,PKEY,COLKEY,DELKEY,CLOSURES_KEY,RULEKEY,INDEX_LEARN_KEY,FACTORY_WH_KEY];
+const allKeys=[KEY,PKEY,COLKEY,DELKEY,CLOSURES_KEY,RULEKEY,INDEX_LEARN_KEY,FACTORY_WH_KEY,'sklad-audit-v1'];
 let pendingBackup=null;
 function countStats(d){
   const os=Array.isArray(d.orders)?d.orders:[],ds=Array.isArray(d.deliveries)?d.deliveries:[];
@@ -2502,7 +2517,7 @@ function snapshot(){
   return {format:'sklad-v4',exported:new Date().toISOString(),
     orders:JSON.parse(JSON.stringify(orders)),profiles:JSON.parse(JSON.stringify(profiles)),
     colors:JSON.parse(JSON.stringify(colors)),deliveries:JSON.parse(JSON.stringify(deliveries)),
-    dayClosings:read(CLOSURES_KEY,{}),sideRules:JSON.parse(JSON.stringify(sideRules)),indexLearned:JSON.parse(JSON.stringify(indexLearned)),factoryWarehouse:readFactoryWarehouse15()};
+    dayClosings:read(CLOSURES_KEY,{}),sideRules:JSON.parse(JSON.stringify(sideRules)),indexLearned:JSON.parse(JSON.stringify(indexLearned)),factoryWarehouse:readFactoryWarehouse15(),auditLog:window.skladAuditExport?window.skladAuditExport():read('sklad-audit-v1',[])};
 }
 function backupName(prefix){
   const d=new Date(),t=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
@@ -2531,6 +2546,7 @@ function validateBackup(d){
   if(d.format==='sklad-v4'&&!d.exported)throw Error('В файле нет даты создания.');
   if(d.indexLearned!==undefined)indexValidateLearned(d.indexLearned);
   if(d.factoryWarehouse!==undefined)validateFactoryWarehouse15(d.factoryWarehouse);
+  if(d.auditLog!==undefined&&window.skladAuditValidate)window.skladAuditValidate(d.auditLog);
   return countStats(d);
 }
 function updateBackupStats(){
@@ -2583,6 +2599,7 @@ window.applyVerifiedBackup=function(){
  if(!confirm('Последнее подтверждение. Действительно восстановить ИЗ ФАЙЛА, полностью заменив текущие данные этого устройства?'))return;
  const previous=Object.fromEntries(allKeys.map(k=>[k,localStorage.getItem(k)]));
  const oldState={orders,profiles,colors,deliveries,sideRules,indexLearned,indexReadError};
+ if(window.skladAuditPause)window.skladAuditPause();
  try{
    const newOrders=d.orders.map(normalizeOrder);
    const changes={
@@ -2593,17 +2610,20 @@ window.applyVerifiedBackup=function(){
    if(isObject(d.sideRules))changes[RULEKEY]=JSON.stringify(d.sideRules);
    if(d.indexLearned!==undefined)changes[INDEX_LEARN_KEY]=JSON.stringify(indexValidateLearned(d.indexLearned));
    if(d.factoryWarehouse!==undefined)changes[FACTORY_WH_KEY]=JSON.stringify(validateFactoryWarehouse15(d.factoryWarehouse));
+   if(d.auditLog!==undefined&&window.skladAuditValidate)changes['sklad-audit-v1']=JSON.stringify(window.skladAuditValidate(d.auditLog));
    for(const [k,v] of Object.entries(changes))localStorage.setItem(k,v);
    for(const [k,v] of Object.entries(changes))if(localStorage.getItem(k)!==v)throw Error('Запись '+k+' не прошла контроль');
    orders=newOrders;profiles=d.profiles;colors=d.colors;deliveries=d.deliveries;if(isObject(d.sideRules))sideRules=d.sideRules;if(d.indexLearned!==undefined){indexLearned=indexValidateLearned(d.indexLearned);indexReadError='';}ensureUK();
    if(typeof migrateCoat==='function')migrateCoat();
    warehouseLookupCache=null;skladClearDerived();let reviewMigrated=false;for(const batch of deliveries)if(rememberReceivedReview(batch,true))reviewMigrated=true;if(reviewMigrated)persist();
    resetSelected();const file=document.getElementById('importFile');if(file)file.value='';
+   if(window.skladAuditResume)window.skladAuditResume(true);
    goHome();render();updateBackupStats();toast('Копия восстановлена и проверена.');
  }catch(err){
    orders=oldState.orders;profiles=oldState.profiles;colors=oldState.colors;deliveries=oldState.deliveries;sideRules=oldState.sideRules;indexLearned=oldState.indexLearned;indexReadError=oldState.indexReadError;
    let rolledBack=true;
    for(const [k,v] of Object.entries(previous)){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rolledBack=false}}
+   if(window.skladAuditResume)window.skladAuditResume(false);
    alert('Ошибка восстановления: '+err.message+(rolledBack?'\nПредыдущие данные восстановлены.':'\nВНИМАНИЕ: автоматический откат не завершён. Не закрывай страницу и обратись за помощью!'));
  }
 };
@@ -3885,9 +3905,26 @@ function transportStats19(source,dates,brak=dashboardBrak20){
  }
  const totals={orders:0,total:0,packed:0,brak:0,unknown:0,listwa:0,notPacked:0,cross:0};for(const r of stats.values())for(const k of Object.keys(totals))totals[k]+=r[k];return {stats,totals};
 }
+function dashboardAvailability22(source,dates,client){
+ const active=source.filter(o=>o.stage!=='issued'&&dates.has(o.date)&&(o.client||'Без клиента')===client);
+ const groups=new Set(active.filter(o=>o.palletGroupId).map(o=>String(o.palletGroupId)));
+ const members=new Set([...active,...source.filter(o=>o.stage!=='issued'&&groups.has(String(o.palletGroupId)))]);
+ const parts=[...members].flatMap(o=>(o.parts||[]).filter(p=>p.code&&!p.sentAt20));
+ return {waiting:parts.some(p=>!p.done&&!p.pallet),listwaWaiting:parts.some(p=>isListwaProfile(p.code)&&!p.done&&!p.pallet)};
+}
+function dashboardStatus21(r,partialPending=false,availability={}){
+ if(!r.orders)return {status:'Brak zamówień',cls:'',state:'empty'};
+ let status,state;
+ if(r.unknown){status='⚠ Palety do sprawdzenia';state='check';}
+ else if(availability.waiting){status='Oczekuje';state='wait';}
+ else if(r.notPacked||partialPending){status='Do spakowania';state='pack';}
+ else if(r.listwa){status='Listwa do spakowania';state='listwa';}
+ else{status='Gotowe';state='ready';}
+ return {status,cls:state==='ready'?'dash19ok':'dash19wait',state:r.brak?'brak':state};
+}
 function paintDashboard19(){if(chosenDates19===null)chosenDates19=nearestDates19();const dates=availableDates19();const host=document.getElementById('dates19');host.replaceChildren();for(const d of dates){const b=document.createElement('button');b.type='button';b.textContent=(chosenDates19.has(d)?'✓ ':'')+niceDate(d);b.classList.toggle('active',chosenDates19.has(d));b.setAttribute('aria-pressed',String(chosenDates19.has(d)));b.onclick=()=>toggleDate19(d);host.append(b);}document.getElementById('datesTitle19').textContent='Даты: '+([...chosenDates19].sort().map(niceDate).join(', ')||'не выбраны');
  const {stats,totals:t}=transportStats19(orders,chosenDates19);document.getElementById('dashTotals19').innerHTML=`<div class="dash19tot"><div><div class="mini">Заказов</div><div class="dash19num">${t.orders}</div></div><div><div class="mini">Палет собрано</div><div class="dash19num dash19ok">${t.packed}/${t.total}</div></div><div><div class="mini">Заказов BRAK</div><div class="dash19num ${t.brak?'dash19bad':''}">${t.brak}</div></div></div>`;
- const rows=document.getElementById('dashClients19');rows.replaceChildren();for(const r of stats.values()){const b=document.createElement('button');b.type='button';b.className='dash19row';b.disabled=!r.orders;let status=!r.orders?'Нет заказов':r.unknown?'⚠ Уточнить палеты':r.notPacked?'Не всё собрано':r.total?'✓ Палеты собраны':'Нет палет (Listwa / 0)';let cls=r.unknown||r.notPacked?'dash19wait':r.total?'dash19ok':'';b.innerHTML=`<div style="flex:1;min-width:0"><strong>${esc(r.c)}</strong> <span class="mini">(${r.orders} зак.)</span><div class="mini ${cls}">${status}${r.brak?' · <b class="dash19bad">BRAK: '+r.brak+'</b>':''}</div>${r.listwa?'<div class="mini">Listwa без синей отметки: '+r.listwa+' зак.</div>':''}<div class="dash19bar"><span style="width:${r.total?100*r.packed/r.total:0}%"></span></div></div><strong>${r.packed}/${r.total} пал.</strong><span>›</span>`;b.onclick=()=>openTransport19(r.c);rows.append(b);}
+ const rows=document.getElementById('dashClients19');rows.replaceChildren();for(const r of stats.values()){const b=document.createElement('button');b.type='button';b.className='dash19row';b.disabled=!r.orders;const partialPending=orders.some(o=>o.client===r.c&&o.stage!=='issued'&&chosenDates19.has(o.date)&&(o.parts||[]).some(p=>p.sentAt20)&&(o.parts||[]).some(p=>p.code&&!p.sentAt20&&!isListwaProfile(p.code)&&!p.pallet));const availability=dashboardAvailability22(orders,chosenDates19,r.c);const {status,cls,state}=dashboardStatus21(r,partialPending,availability);b.dataset.state=state;b.innerHTML=`<div style="flex:1;min-width:0"><strong>${esc(r.c)}</strong> <span class="mini">(${r.orders} зак.)</span><div class="mini ${cls}">${status}${r.brak?' · <b class="dash19bad">Braki: '+r.brak+'</b>':''}</div>${r.listwa&&status!=='Listwa do spakowania'?'<div class="mini">'+(availability.listwaWaiting?'Listwa: oczekuje':'Listwa do spakowania')+': '+r.listwa+' zak.</div>':''}<div class="dash19bar"><span style="width:${r.total?100*r.packed/r.total:0}%"></span></div></div><strong>${r.packed}/${r.total} пал.</strong><span>›</span>`;b.onclick=()=>openTransport19(r.c);rows.append(b);}
  document.getElementById('dashWarnings19').textContent=[t.unknown?'⚠ Неоднозначные группы / количества / состав: '+t.unknown+'. Итог может быть неполным.':'',t.cross?'ℹ Общие палеты с заказами на другие даты: '+t.cross+'. Учтены один раз; проверена вся группа.':''].filter(Boolean).join(' ');document.getElementById('openTransport19').disabled=!t.orders;
 }
 function showDashboard19(){returnAfterEditor='listview';orderListReturnPoint=null;view('dashboard19');paintDashboard19();}
@@ -3940,5 +3977,64 @@ const partialDashboard20=document.createElement('div');partialDashboard20.id='pa
 const renderBefore20=render;render=function(...args){const result=renderBefore20(...args);for(const card of document.querySelectorAll('#orders [data-order-id]')){const o=orders.find(x=>String(x.id)===card.dataset.orderId);if(!o||!sentParts20(o).length)continue;const ps=card.querySelectorAll('button.part');o.parts.forEach((p,i)=>{if(!p.sentAt20||!ps[i])return;ps[i].disabled=true;ps[i].classList.add('sent20');ps[i].title='Фактически выдан '+niceDate(skladIssuedDay(p.sentAt20));ps[i].append(document.createTextNode(' · Выдан'));});const block=document.createElement('div');block.className='partial20note';const rem=remainingParts20(o);block.textContent=partial20(o)?'⚠ Некомплект выдан · осталось: '+rem.map(p=>p.code).join(', '):'✓ Выдано полностью (поэтапно)';const undo=document.createElement('button');undo.type='button';undo.textContent='↶ Отменить последнюю выдачу';undo.onclick=()=>cancelDispatch20(o.id);block.append(undo);card.append(block);const issue=card.querySelector('.issue-quick:not(.undo)');if(issue&&partial20(o))issue.textContent='✓ Довыдать';}return result;};
 const style20=document.createElement('style');style20.textContent=`.dispatch20{border:1px solid #90a5bb;border-radius:12px;padding:16px;max-width:min(420px,92vw);max-height:85vh;overflow:auto;background:#fff;color:#17232e}.dispatch20::backdrop{background:#0007}.dispatch20row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #ddd}.dispatch20row input{width:auto;min-width:20px}.partial20note{padding:9px;margin-top:8px;border-left:3px solid #b37715;background:#fff4db;color:#67480d}.partial20note button{display:block;margin-top:5px}.sent20{opacity:.72;text-decoration:line-through}#partialDashboard20 button{display:block;width:100%;margin-top:5px;white-space:normal;text-align:left}#partialDashboard20:empty{display:none}`;document.head.append(style20);
 render();
+
+/* v15.12.15: read-only diagnostics and bounded change history. */
+(function(){
+'use strict';
+const KEYLOG='sklad-audit-v1', MAXLOG=1000, MAXCHARS=220000;
+const stringify=JSON.stringify;
+function cleanLog(raw){if(!Array.isArray(raw))throw Error('Неверный формат журнала изменений');return raw.slice(0,MAXLOG).map(e=>{if(!e||typeof e.at!=='string'||!Number.isFinite(Date.parse(e.at))||!['Заказы','Доставки','Zwroty','Справочник','Система'].includes(e.kind)||typeof e.title!=='string'||typeof e.detail!=='string')throw Error('Повреждённая запись журнала');return {at:e.at,kind:e.kind,title:e.title.slice(0,220),detail:e.detail.slice(0,700)};});}
+window.skladAuditValidate=cleanLog;
+function readLog(){try{return cleanLog(read(KEYLOG,[]));}catch{return [];}}
+window.skladAuditExport=readLog;
+let paused=false, logError='';
+function appendLog(entries){if(!entries.length)return;try{const at=new Date().toISOString();let log=[...entries.map(e=>({at,kind:e.kind,title:String(e.title).slice(0,220),detail:String(e.detail||'').slice(0,700)})),...readLog()].slice(0,MAXLOG);while(stringify(log).length>MAXCHARS)log.pop();localStorage.setItem(KEYLOG,stringify(log));logError='';}catch(e){logError='⚠ Журнал не сохранён: проверь свободное место в браузере.';toast(logError);}}
+const val=v=>String(v??'');
+const pack=p=>p.sentAt20?'Выдан':p.pallet?'На палете':p.done?'На складе':'Ожидает';
+const orderLabel=o=>`${o.client||'—'} · № ${o.number||'?'} · ${niceDate(o.date)}`;
+function orderState(o){return {number:o.number,client:o.client,date:o.date,stage:o.stage,issuedAt:o.issuedAt,review:o.review,brak:o.brak,pallets:o.pallets,palletGroupId:o.palletGroupId,palletGroupCount:o.palletGroupCount,palletInfo:o.palletInfo,description:o.description,color:o.color,coatSide:o.coatSide,coatType:o.coatType,note:o.note,standard:o.standard,extraNew:o.extraNew,parts:(o.parts||[]).map(p=>({code:p.code,qty:p.qty,color:p.color,coatSide:p.coatSide,coatType:p.coatType,index:p.index,done:p.done,pallet:p.pallet,return:p.return,sentAt20:p.sentAt20,sentBatch20:p.sentBatch20}))};}
+function rowState(x){return [x.number,x.client,x.date,x.code,x.color,x.coatSide,x.coatType,x.qty,x.index,x.verified,x.excluded,x.needsReview,x.reviewAcceptedV2,x.indexConflict];}
+function captureState(){return {os:new Map(orders.map((o,i)=>[o.id?String(o.id):'missing-'+i,stringify(orderState(o))])),ds:new Map(deliveries.map((d,i)=>[d.id?String(d.id):'missing-'+i,stringify({name:d.name,listDate:d.listDate,eta:d.eta,type:d.type,status:d.status,rows:(d.items||[]).map(rowState)})])),dict:{profiles:stringify(profiles),colors:stringify(colors),sideRules:stringify(sideRules),index:stringify(indexLearned),warehouse:stringify(readFactoryWarehouse15()),closing:stringify(read('sklad-daily-closures-v1',{}))}};}
+let baseline=captureState();
+const fields={number:'номер',client:'клиент',date:'дата',pallets:'палеты',palletGroupId:'общая палета',palletGroupCount:'количество общих палет',palletInfo:'описание палеты',description:'описание',color:'цвет',coatSide:'сторона',coatType:'система',note:'заметка',review:'проверка',brak:'BRAK',standard:'Standard',extraNew:'доп. профиль'};
+function explainOrder(a,b){const out=[];let title='Заказ изменён';if(a.stage!=='issued'&&b.stage==='issued')title='Заказ выдан';else if(a.stage==='issued'&&b.stage!=='issued')title='Выдача отменена';let sent=0,unsent=0;
+ for(const [k,l] of Object.entries(fields))if(stringify(a[k])!==stringify(b[k]))out.push(`${l}: ${val(a[k])||'—'} → ${val(b[k])||'—'}`);
+ const id=p=>stringify([p.code,p.qty,p.color,p.coatSide,p.coatType,p.index]);
+ const pa=a.parts||[],pb=b.parts||[];if(stringify(pa.map(id))===stringify(pb.map(id))){pb.forEach((p,i)=>{const prev=pa[i];if(pack(prev)!==pack(p))out.push(`${p.code}: ${pack(prev)} → ${pack(p)}`);if(!prev.sentAt20&&p.sentAt20)sent++;if(prev.sentAt20&&!p.sentAt20)unsent++;if(!!prev.return!==!!p.return)out.push(`${p.code}: Zwrot ${p.return?'добавлен':'снят'}`);});}else{out.push('Состав: '+pa.map(p=>p.code).join(', ')+' → '+pb.map(p=>p.code).join(', '));}
+ if(sent&&b.stage!=='issued')title='Выдан некомплект / остаток';if(unsent)title='Частичная выдача отменена';if(!out.length&&a.stage!==b.stage)out.push(`${a.stage} → ${b.stage}`);return {title,detail:out.join(' · ')||'Изменены данные заказа'};
+}
+function changesBetween(before,after){const out=[];for(const [id,v] of after.os){const a=before.os.get(id);if(a===v)continue;const b=JSON.parse(v);if(a===undefined)out.push({kind:'Заказы',title:'Добавлен заказ · '+orderLabel(b),detail:(b.parts||[]).map(p=>p.code).join(', ')});else if(a!==v){const change=explainOrder(JSON.parse(a),b);out.push({kind:'Заказы',title:change.title+' · '+orderLabel(b),detail:change.detail});}}
+ for(const [id,v] of before.os)if(!after.os.has(id)){const a=JSON.parse(v);out.push({kind:'Заказы',title:'Удалён заказ · '+orderLabel(a),detail:(a.parts||[]).map(p=>p.code).join(', ')});}
+ const label=d=>d.name||niceDate(d.eta)||'Без названия';for(const [id,v] of after.ds){const old=before.ds.get(id);if(old===v)continue;const d=JSON.parse(v),kind=d.type==='zwroty'?'Zwroty':'Доставки';if(old===undefined){out.push({kind,title:'Добавлено · '+label(d),detail:'Позиций: '+d.rows.length+' · '+[...new Set(d.rows.map(r=>r[0]))].slice(0,20).join(', ')});continue;}const a=JSON.parse(old);const multiset=rs=>{const m=new Map();for(const r of rs){const k=stringify(r);m.set(k,(m.get(k)||0)+1);}return m;};const m=multiset(a.rows),n=multiset(d.rows);const changed=[];for(const [k,c] of n)if(c>(m.get(k)||0))changed.push(JSON.parse(k));for(const [k,c] of m)if(c>(n.get(k)||0))changed.push(JSON.parse(k));const examples=[...new Set(changed.map(r=>`${r[0]||'—'} ${r[3]||''}`))];out.push({kind,title:(a.status!==d.status&&d.status==='received'?'Доставка принята':'Изменено')+' · '+label(d),detail:`Позиций: ${a.rows.length} → ${d.rows.length}`+(examples.length?' · '+examples.slice(0,12).join(', ')+(examples.length>12?' …':''):'')+(a.status!==d.status?` · Статус: ${a.status||'—'} → ${d.status||'—'}`:'')});}
+ for(const [id,v] of before.ds)if(!after.ds.has(id)){const d=JSON.parse(v);out.push({kind:d.type==='zwroty'?'Zwroty':'Доставки',title:'Удалено · '+label(d),detail:'Позиций: '+d.rows.length});}
+ const dictLabels={profiles:'Справочник профилей',colors:'Справочник цветов',sideRules:'Правила сторон',index:'Справочник индексов',warehouse:'Распределение складов',closing:'Закрытие рабочего дня'};for(const k of Object.keys(dictLabels)){if(before.dict[k]===after.dict[k])continue;let detail='Обновлены данные';if(k==='warehouse'){const a=JSON.parse(before.dict[k]),b=JSON.parse(after.dict[k]);detail=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(x=>a[x]!==b[x]).map(x=>`${x}: ${a[x]||'—'} → ${b[x]||'—'}`).join(' · ');}out.push({kind:k==='closing'?'Система':'Справочник',title:dictLabels[k],detail});}
+ return out;
+}
+window.skladAuditCapture=function(){if(paused)return;try{const next=captureState(),entries=changesBetween(baseline,next);baseline=next;appendLog(entries.length>80?[{kind:'Система',title:'Массовое обновление',detail:`Изменённых записей: ${entries.length}`},...entries.slice(0,79)]:entries);}catch(e){logError='⚠ Не удалось обновить журнал: '+e.message;}};
+window.skladAuditPause=()=>{paused=true;};
+window.skladAuditResume=(restored=false)=>{paused=false;baseline=captureState();if(restored)appendLog([{kind:'Система',title:'Восстановлена резервная копия',detail:`Заказов: ${orders.length} · доставок: ${deliveries.length}`}]);};
+function validDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===v;}
+function diagnose(){const groups=new Map(),num=new Map(),ids=new Map(),deliveryIds=new Map(),fingerprints=new Map(),issues=[];const add=(cat,level,title,detail)=>issues.push({cat,level,title,detail});const addMap=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+ for(const o of orders){const title=orderLabel(o),n=orderNumberKey(o.number);if(n)addMap(num,n,o);else add('Заказы','error',title,'Не указан номер заказа.');if(o.id)addMap(ids,String(o.id),o);else add('Заказы','error',title,'Нет внутреннего ID.');if(!validDate(o.date))add('Даты','warn',title,'Нет корректной даты производства.');if(!o.client)add('Заказы','warn',title,'Клиент не указан.');if(!Array.isArray(o.parts)||!o.parts.length)add('Заказы','warn',title,'Нет профилей.');if(o.palletGroupId)addMap(groups,String(o.palletGroupId),o);else if(o.stage!=='issued'&&o.pallets!=null&&(!Number.isSafeInteger(Number(o.pallets))||Number(o.pallets)<1))add('Палеты','warn',title,'Некорректное количество палет: '+o.pallets);
+ for(const p of o.parts||[]){if(!p.code)add('Заказы','warn',title,'Позиция без кода профиля.');if(p.pallet&&!p.done)add('Палеты','error',title,`${p.code}: на палете, но нет отметки наличия.`);if(p.sentAt20&&!Number.isFinite(Date.parse(p.sentAt20)))add('Выдача','error',title,`${p.code}: неверная дата фактической выдачи.`);if(p.sentAt20&&!p.sentBatch20)add('Выдача','warn',title,`${p.code}: нет идентификатора частичной выдачи.`);}
+ const sent=(o.parts||[]).filter(p=>p.sentAt20).length;if(sent&&o.stage==='issued'&&sent!==o.parts.length)add('Выдача','warn',title,'В выданном заказе есть позиции без индивидуальной отметки выдачи; проверь историю.');if(sent&&sent===o.parts.length&&o.stage!=='issued')add('Выдача','error',title,'Все позиции переданы, но заказ не закрыт.');}
+ for(const [k,a] of num)if(a.length>1)add('Заказы','warn','Повтор номера '+k,a.map(orderLabel).join(' | '));for(const [k,a] of ids)if(a.length>1)add('Заказы','error','Повтор внутреннего ID '+k,a.map(orderLabel).join(' | '));
+ for(const [k,a] of groups){const title='Общая палета · '+a.map(o=>o.number).join(', ');if(a.length<2)add('Палеты','warn',title,'В группе только один заказ.');if(new Set(a.map(o=>o.client)).size>1)add('Палеты','error',title,'В одной группе разные клиенты.');const counts=[...new Set(a.map(o=>Number(o.palletGroupCount)))];if(counts.length!==1||!Number.isSafeInteger(counts[0])||counts[0]<1)add('Палеты','error',title,'Количество палет в группе не совпадает или не указано.');if(a.some(o=>o.stage==='issued')&&a.some(o=>o.stage!=='issued'))add('Палеты','warn',title,'Часть заказов уже выдана, часть ещё в работе.');}
+ for(const d of deliveries){const title=d.name||niceDate(d.eta)||'Доставка без названия';if(d.id)addMap(deliveryIds,d.id,d);else add('Доставки','error',title,'Нет внутреннего ID доставки.');const f=deliveryFingerprint17(d);if(f)addMap(fingerprints,f,title);if(d.type!=='zwroty'&&!validDate(d.eta))add('Даты','warn',title,'Нет корректной даты прибытия.');if(d.listDate&&!validDate(d.listDate))add('Даты','warn',title,'Некорректная дата оклейки.');for(const x of d.items||[]){if(x.excluded)continue;const n=orderNumberKey(x.number),linked=num.get(n)||[];if(!n){add('Доставки','warn',title,'Строка без номера заказа: '+val(x.code));continue;}if(x.date&&!validDate(x.date))add('Даты','warn',title+' · '+n,'Некорректная дата производства в строке.');if(!linked.length){if(d.status==='received'||(d.type==='zwroty'&&x.verified))add('Связи','info',title+' · '+n,'Заказ не найден: '+val(x.code)+' (возможно, ещё не записан).');continue;}if(linked.length===1){const o=linked[0];if(x.client&&o.client&&x.client!==o.client)add('Связи','warn',title+' · '+n,'Клиент доставки '+x.client+' / заказа '+o.client);if(x.date&&o.date&&x.date!==o.date)add('Связи','warn',title+' · '+n,'Дата доставки '+x.date+' / заказа '+o.date);if(x.code&&!(o.parts||[]).some(p=>deliveryProfileKey(p.code)===deliveryProfileKey(x.code))&&d.status==='received')add('Связи','info',title+' · '+n,'Профиль '+x.code+' отсутствует в заказе. Может быть намеренно.');}if(x.indexConflict||indexProposal(x,d.type)?.conflict)add('Каталог','warn',title+' · '+n,'Конфликт индекса '+val(x.index)+' · '+val(x.code));}}
+ for(const [id,a] of deliveryIds)if(a.length>1)add('Доставки','error','Повтор ID доставки '+id,a.map(d=>d.name).join(' | '));for(const a of fingerprints.values())if(a.length>1)add('Доставки','warn','Возможный повтор импорта',a.join(' | '));
+ try{const manual=readFactoryWarehouse15(),ev=deliveryWarehouseEvidence15();for(const [idx,v] of Object.entries(manual))if(['Standard','Techniczny'].includes(v)&&ev.has(idx))add('Каталог','warn',idx,'Ручное назначение '+v+', но индекс присутствует в нашей доставке Nietyp.');}catch(e){add('Каталог','error','Распределение складов',e.message);}if(indexReadError)add('Каталог','error','Справочник индексов',String(indexReadError));return issues;
+}
+const diagPanel=document.createElement('details');diagPanel.className='card audit15';diagPanel.innerHTML='<summary>🩺 Самодиагностика базы</summary><p class="audit15hint">Только проверка. Ничего не изменяет и не удаляет.</p><button class="primary" type="button" id="diagRun15">Проверить базу</button><div id="diagSummary15" class="audit15summary"></div><select id="diagFilter15" aria-label="Тип проблемы"><option value="">Все категории</option></select><div id="diagResults15"></div><button id="diagMore15" type="button" hidden>Показать ещё</button>';const logPanel=document.createElement('details');logPanel.className='card audit15';logPanel.innerHTML='<summary>📋 Журнал изменений</summary><p class="audit15hint">История с установки этой версии. Последние 1000 записей (в пределах 220 тыс. символов). Сохраняется в полной копии.</p><div class="flex"><button id="logToday15" type="button">Сегодня</button><button id="logAll15" type="button">Все дни</button></div><label>Дата</label><input id="logDay15" type="date"><label>Тип</label><select id="logType15"><option value="">Все действия</option><option>Заказы</option><option>Доставки</option><option>Zwroty</option><option>Справочник</option><option>Система</option></select><label>Поиск</label><input id="logSearch15" placeholder="Номер заказа, профиль, действие"><div id="logSummary15" class="audit15summary"></div><div id="logResults15"></div><button id="logMore15" type="button" hidden>Показать ещё</button>';
+dashboard19.append(logPanel,diagPanel);const $=id=>document.getElementById(id);let diagIssues=[],diagLimit=60,logLimit=60,hasDiag=false,diagAt='',diagCounts='';
+function resultRow(host,title,detail,cls=''){const e=document.createElement('div');e.className='audit15row '+cls;const b=document.createElement('b');b.textContent=title;const p=document.createElement('div');p.textContent=detail;e.append(b,p);host.append(e);}
+function paintDiag(){const host=$('diagResults15');host.replaceChildren();if(!hasDiag)return;const cat=$('diagFilter15').value,items=diagIssues.filter(x=>!cat||x.cat===cat);const count=k=>diagIssues.filter(x=>x.level===k).length;$('diagSummary15').textContent=`${diagCounts}\nПроверено: ${diagAt}\nОшибки: ${count('error')} · уточнения: ${count('warn')} · информация: ${count('info')}\n${diagIssues.length?'Не все замечания являются ошибками.':'В проверенных правилах проблем не найдено.'}`;for(const x of items.slice(0,diagLimit))resultRow(host,`${x.level==='error'?'🔴':x.level==='warn'?'🟡':'ℹ'} ${x.cat} · ${x.title}`,x.detail,x.level);$('diagMore15').hidden=items.length<=diagLimit;}
+$('diagRun15').onclick=()=>{try{diagIssues=diagnose().sort((a,b)=>['error','warn','info'].indexOf(a.level)-['error','warn','info'].indexOf(b.level));hasDiag=true;diagAt=new Date().toLocaleString('ru-RU');diagCounts=`Заказов: ${orders.length} · доставок: ${deliveries.length}`;diagLimit=60;const f=$('diagFilter15');f.replaceChildren(new Option('Все категории',''));for(const c of [...new Set(diagIssues.map(x=>x.cat))].sort())f.add(new Option(c,c));paintDiag();}catch(e){$('diagSummary15').textContent='Не удалось завершить проверку: '+e.message;}};$('diagFilter15').onchange=()=>{diagLimit=60;paintDiag();};$('diagMore15').onclick=()=>{diagLimit+=60;paintDiag();};
+function paintLog(){const host=$('logResults15');host.replaceChildren();const day=$('logDay15').value,kind=$('logType15').value,q=$('logSearch15').value.toLowerCase().trim();const localDay=at=>{const d=new Date(at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};const all=readLog(),items=all.filter(e=>(!day||localDay(e.at)===day)&&(!kind||e.kind===kind)&&(!q||(e.title+' '+e.detail).toLowerCase().includes(q)));$('logSummary15').textContent=(logError?logError+'\n':'')+'Найдено: '+items.length+' / '+all.length+(items.length?'':' · Пока нет записей по фильтру.');for(const e of items.slice(0,logLimit))resultRow(host,new Date(e.at).toLocaleString('ru-RU')+' · '+e.title,e.detail);$('logMore15').hidden=items.length<=logLimit;}
+$('logDay15').value=today();function resetLog(){logLimit=60;paintLog();}$('logToday15').onclick=()=>{$('logDay15').value=today();resetLog();};$('logAll15').onclick=()=>{$('logDay15').value='';resetLog();};for(const id of ['logDay15','logType15'])$(id).onchange=resetLog;$('logSearch15').oninput=resetLog;$('logMore15').onclick=()=>{logLimit+=60;paintLog();};logPanel.addEventListener('toggle',()=>{if(logPanel.open)paintLog();});
+const beforeAuditDashboard=showDashboard19;showDashboard19=function(...args){const result=beforeAuditDashboard(...args);if(logPanel.open)paintLog();return result;};
+const style=document.createElement('style');style.textContent='.audit15 summary{font-weight:800;font-size:17px;color:#17232e;cursor:pointer}.audit15hint{font-size:13px;color:#435260}.audit15summary{white-space:pre-wrap;font-size:14px;font-weight:700;margin:10px 0}.audit15row{padding:9px 7px;border-bottom:1px solid #dfe5eb;overflow-wrap:anywhere;font-size:14px;color:#17232e}.audit15row b{display:block;margin-bottom:4px}.audit15row.error{background:#ffdfdf}.audit15row.warn{background:#fff1c8}.audit15row.info{background:#edf3fa}.audit15 [hidden]{display:none!important}.audit15 select,.audit15 input{margin-bottom:5px}';document.head.append(style);
+// Expose pure checks for local regression tests, no network or data writes.
+window.skladDiagnose15=diagnose;
+})();
 
 </script><style>.index-lookup-row{padding:9px 0;border-bottom:1px solid #dfe5eb;font-size:14px;overflow-wrap:anywhere}.index-lookup-row b{color:#174c70;display:block;margin-bottom:3px}.index-lookup-row .mini{margin-top:3px}#indexLookup{margin-top:12px}.personal-note-flag{background:#ffedef!important;color:#b72138!important;font-weight:900;font-size:19px;min-width:28px;padding:2px 8px;border:1px solid #e8a4ae;border-radius:8px;vertical-align:middle}.personal-note-text{margin-top:8px;padding:8px 10px;background:#fff2f3;border-left:3px solid #b72138;white-space:pre-wrap;overflow-wrap:anywhere;color:#73313d}.personal-note-text[hidden],#autoNoteArchiveView[hidden]{display:none!important}</style></body></html>
